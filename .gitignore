@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Environment variables (API keys, DB passwords)
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Test coverage
+coverage/
+
+# Local databases (if you use SQLite)
+*.sqlite
+*.db
