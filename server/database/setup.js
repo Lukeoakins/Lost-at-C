@@ -1,18 +1,16 @@
 require('dotenv').config()
 const fs = require('fs')
+const path = require('path')
 
 const db = require('./connect')
 
-const sqlFile = process.env.NODE_ENV === 'test'
-    ? '../__tests__/integration/reset.sql'
-    : 'send.sql'
-
-const sql = fs.readFileSync(__dirname + '/' + sqlFile, 'utf8')
+const sqlFiles = process.env.NODE_ENV === 'test'
+    ? ['../__tests__/integration/reset.sql']
+    : ['send.sql', 'seed.sql']
 
 async function setup() {
     try {
         console.log('NODE_ENV:', process.env.NODE_ENV)
-        console.log('Executing:', sqlFile)
 
         const result = await db.query(`
             SELECT current_database(), current_user
@@ -20,7 +18,11 @@ async function setup() {
 
         console.log('Connected to:', result.rows[0])
 
-        await db.query(sql)
+        for (const file of sqlFiles) {
+            console.log('Executing:', file)
+            const sql = fs.readFileSync(path.join(__dirname, file), 'utf8')
+            await db.query(sql)
+        }
 
         console.log('Setup complete')
     } catch (error) {
