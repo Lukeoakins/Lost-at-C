@@ -17,6 +17,7 @@ create table users (
   user_id       uuid primary key default gen_random_uuid(),
   username      varchar not null unique,
   password_hash varchar not null,
+  date_of_birth          date,
   created_at    timestamptz not null default now()
 );
 
