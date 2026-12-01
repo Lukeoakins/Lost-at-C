@@ -19,6 +19,10 @@ export function AuthProvider({children}){
         localStorage.setItem("token", fakeResponse.token)
         localStorage.setItem("user", JSON.stringify(fakeResponse.user))
     }
+    async function register(username,password) {
+        const response = await fetch
+        
+    }
     function logout(){
         setUser(null)
         localStorage.removeItem("token")
