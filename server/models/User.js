@@ -59,6 +59,63 @@ class User {
 
         return new User(response.rows[0]);
     }
+    static async createUserPreference(userId, preferences) {
+        const response = await db.query(
+            `INSERT INTO user_preferences (
+                user_id,
+                needs_quiet_environment,
+                needs_low_sensory_environment,
+                needs_step_free_access,
+                needs_trained_staff,
+                needs_communication_support,
+                prefers_small_group
+            )
+            VALUES ($1, $2, $3, $4, $5, $6, $7)
+            RETURNING *`,
+            [
+                userId,
+                preferences.needs_quiet_environment ?? false,
+                preferences.needs_low_sensory_environment ?? false,
+                preferences.needs_step_free_access ?? false,
+                preferences.needs_trained_staff ?? false,
+                preferences.needs_communication_support ?? false,
+                preferences.prefers_small_group ?? false
+            ]
+        );
+
+        return response.rows[0];
+    }
+
+    static async updateUserPreference(userId, preferences) {
+        const response = await db.query(
+            `UPDATE user_preferences
+            SET
+                needs_quiet_environment = $2,
+                needs_low_sensory_environment = $3,
+                needs_step_free_access = $4,
+                needs_trained_staff = $5,
+                needs_communication_support = $6,
+                prefers_small_group = $7
+            WHERE user_id = $1
+            RETURNING *`,
+            [
+                userId,
+                preferences.needs_quiet_environment ?? false,
+                preferences.needs_low_sensory_environment ?? false,
+                preferences.needs_step_free_access ?? false,
+                preferences.needs_trained_staff ?? false,
+                preferences.needs_communication_support ?? false,
+                preferences.prefers_small_group ?? false
+            ]
+        );
+
+        if (response.rows.length !== 1) {
+            throw new Error("Unable to locate user preferences.");
+        }
+
+        return response.rows[0];
+    }
+
 }
 
 module.exports = User;
