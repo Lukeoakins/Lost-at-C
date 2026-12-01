@@ -1,0 +1,1 @@
+import { Home, Login, Register, Results, Saved, Search, Account } from "./pages";
