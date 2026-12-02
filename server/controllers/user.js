@@ -1,5 +1,6 @@
 const bcrypt = require('bcrypt');
 const User = require('../models/User');
+const jwt = require('jsonwebtoken')
 
 
 async function register (req,res) {
@@ -48,9 +49,12 @@ async function login(req, res) {
         }
 
         if (match) {
+            const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, { expiresIn: "7d" })
             res.status(200).json({
+                token,
                 success: true,
-                message: 'User authenticated successfully'
+                message: 'User authenticated successfully',
+                user: { id: user.id, username: user.username }
             });
             console.log("user logged in");
         } else {
@@ -108,8 +112,16 @@ async function updateUserPreference(req, res) {
         res.status(400).json({ error: err.message });
     }
 }
+async function me(req, res) {
+    try {
+        const user = await User.getOneById(req.user.id);
+        res.status(200).json({ user: { id: user.id, username: user.username } });
+    } catch (err) {
+        res.status(404).json({ error: "User not found" });
+    }
+}
 
 
 module.exports = {
-    register, login,getUserId,createUserPreference,updateUserPreference
+    register, login,getUserId,createUserPreference,updateUserPreference,me
 }                  
