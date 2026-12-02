@@ -1,5 +1,4 @@
-import { Register } from "./pages";
-// import { Home, Login, Register, Results, Saved, Search, Account } from "./pages";
+import { Register, Login } from "./pages";
 import { Route, Routes } from "react-router";
 import { useAuth } from "./contexts/AuthContexts";
 
@@ -10,7 +9,8 @@ export default function App(){
         <p>{user ? `Logged in as ${user.username}` : "Not logged in"}</p>
         <button onClick={logout}>Log out</button>
     <Routes>
-        <Route index element={<Register/>} />
+        <Route index element={<Login/>} />
+        <Route path="/Register" element={<Register />} />
     </Routes>
     </>
     )

@@ -1,17 +1,27 @@
 import React from 'react'
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { useAuth } from '../../contexts/AuthContexts'
 
+
+
 export default function Register(){
+    const navigate = useNavigate();
     const[username,setUsername] = useState("")
     const[password, setPassword] = useState("")
-    const { login } = useAuth();
+    const[dob, setdob] = useState("")
+    const { register } = useAuth();
 
 
-    function handleSubmit(e){
+    async function handleSubmit(e){
         e.preventDefault()
-        login(username,password)
+        try {
+            await register(username,password,dob) 
+            navigate("/")
+        } catch (err) {
+            console.log(err.message)
+        }
+
     }
     return (
         <div>
@@ -23,7 +33,11 @@ export default function Register(){
                 <label>
                 <input type='password' value={password} onChange={(e) => setPassword(e.target.value)} />
                 </label>
+                <label>
+                    <input type='date' value={dob} onChange={(e) => setdob(e.target.value)} />
+                </label>
                 <button type="submit">Register</button>
+                <p>Already have an account? <Link to='/'>Log-in here</Link></p>
             </form>
         </div>
         )
