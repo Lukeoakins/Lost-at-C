@@ -1,7 +1,14 @@
 import React from 'react'
+import { Checklist, SearchForm } from '../../components'
 
 export default function Search() {
+
+
   return (
-    <div>Search</div>
+    <>
+      {/* <SearchForm handleSearch={handleSearch}/> */}
+      <SearchForm />
+      <Checklist />
+    </>
   )
 }
