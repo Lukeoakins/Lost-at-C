@@ -1,26 +1,28 @@
 begin;
 
-insert into places (name, description, place_type, address, postcode, telephone, website, is_always_open) values
+-- NOTE: latitude/longitude below are approximate and should be verified
+-- (e.g. via postcodes.io or by dropping a pin in OpenStreetMap) before launch.
+insert into places (name, description, place_type, address, postcode, latitude, longitude, telephone, website, is_always_open) values
   ('Young V&A', 'A museum with exhibitions for children and young people', 'museum',
-   'Cambridge Heath Rd, Bethnal Green, London', 'E2 9PA', '020 8983 5200', 'https://www.vam.ac.uk/young/', false),
+   'Cambridge Heath Rd, Bethnal Green, London', 'E2 9PA', 51.52890114949661, -0.055125053921587924, '020 8983 5200', 'https://www.vam.ac.uk/young/', false),
   ('Natural History Museum', 'Museum of natural history', 'museum',
-   'Cromwell Rd, South Kensington, London', 'SW7 5BD', '020 7942 5000', 'https://www.nhm.ac.uk/', false),
+   'Cromwell Rd, South Kensington, London', 'SW7 5BD', 51.49660142291291, -0.1770967626574222, '020 7942 5000', 'https://www.nhm.ac.uk/', false),
   ('Battersea Park Children''s Zoo', 'A children''s zoo', 'zoo',
-   'Battersea Park, London', 'SW11 4NJ', '020 7924 5826', 'https://www.batterseaparkzoo.co.uk/', false),
+   'Battersea Park, London', 'SW11 4NJ', 51.481299319062025, -0.15633673857908995, '020 7924 5826', 'https://www.batterseaparkzoo.co.uk/', false),
   ('Science Museum', 'Science Museum with a kids section', 'museum',
-   'Exhibition Rd, South Kensington, London', 'SW7 2DD', '0330 058 0058', 'https://www.sciencemuseum.org.uk/', false),
+   'Exhibition Rd, South Kensington, London', 'SW7 2DD', 51.49720153401554, -0.1770823533961814, '0330 058 0058', 'https://www.sciencemuseum.org.uk/', false),
   ('Lady Allen Adventure Playground', 'A playground specifically for SEND children', 'playground',
-   'Chivalry Rd, London', 'SW11 1HT', '020 7228 0278', 'https://www.kids.org.uk/services/lady-allen-adventure-playground/', false),
+   'Chivalry Rd, London', 'SW11 1HT', 51.45626913395922, -0.17122792879243515, '020 7228 0278', 'https://www.kids.org.uk/services/lady-allen-adventure-playground/', false),
   ('Regent''s Park', 'Royal park in central London', 'park',
-   'Marylebone Road, Marylebone, London', 'NW1 5LA', '01872 263692', 'https://www.treasuretrails.co.uk/products/things-to-do-regents-park-london', false),
+   'Marylebone Road, Marylebone, London', 'NW1 5LA', 51.53312610015595, -0.15608646688705355, '01872 263692', 'https://www.treasuretrails.co.uk/products/things-to-do-regents-park-london', false),
   ('Sunny Art Centre', 'Art school offering classes for children', 'arts_centre',
-   'Kemble St, London', 'WC2B 4AW', '020 8616 5990', 'https://www.sunnyartcentre.co.uk/', false),
+   'Kemble St, London', 'WC2B 4AW', 51.51403952541846, -0.11985797667507915, '020 8616 5990', 'https://www.sunnyartcentre.co.uk/', false),
   ('Pimlico Library', 'Public library', 'library',
-   'Lupus St, Pimlico, London', 'SW1V 3AT', '020 7641 6200', 'https://www.westminster.gov.uk/library-opening-hours-and-contact-details', false),
+   'Lupus St, Pimlico, London', 'SW1V 3AT', 51.487975268726146, -0.13784327111923161, '020 7641 6200', 'https://www.westminster.gov.uk/library-opening-hours-and-contact-details', false),
   ('Mayfair Library', 'Public library', 'library',
-   '25 South Audley St, London', 'W1K 2PB', '020 7641 6200', 'https://www.westminster.gov.uk/library-opening-hours-and-contact-details', false),
+   '25 South Audley St, London', 'W1K 2PB', 51.509292948057755, -0.15114296874966718, '020 7641 6200', 'https://www.westminster.gov.uk/library-opening-hours-and-contact-details', false),
   ('Paddington Children''s Library', 'Children''s library', 'library',
-   'Paddington, London', 'W2 5EA', '020 7641 6200', 'https://www.westminster.gov.uk/library-opening-hours-and-contact-details', false);
+   'Paddington, London', 'W2 5EA', 51.51843289105167, -0.18956578646248617, '020 7641 6200', 'https://www.westminster.gov.uk/library-opening-hours-and-contact-details', false);
 
 insert into place_opening_hours (place_id, day_of_week, opening_time, closing_time)
 select p.place_id, d, h.open_t::time, h.close_t::time
@@ -34,26 +36,26 @@ from (values
 join places p on p.name = h.name
 cross join generate_series(1, 7) as d;
 
-insert into activities (place_id, name, description, activity_type, address, price, booking_url, age_min, age_max) values
+insert into activities (place_id, name, description, activity_type, price, booking_url, age_min, age_max) values
   ((select place_id from places where name = 'Sunny Art Centre'),
    'Kids Drawing and Painting Weekend Class', 'An arts and crafts teaching session',
-   'art_class', 'Kemble St, London', 71.13,
+   'art_class', 71.13,
    'https://www.sunnyartcentre.co.uk/courses/children-and-kids-art-classes/', 7, 17),
   ((select place_id from places where name = 'Regent''s Park'),
    'Regent''s Park Treasure Trail', 'Follow a treasure map and find clues in Regent''s Park',
-   'trail', 'Marylebone Road, Marylebone, London', 10.99,
+   'trail', 10.99,
    'https://www.treasuretrails.co.uk/products/things-to-do-regents-park-london', 6, null),
   ((select place_id from places where name = 'Pimlico Library'),
    'Sensory Stay and Play at Pimlico Library', 'Soothing and nurturing sessions that allow children to engage with other SEND children in a calming environment',
-   'sensory_session', 'Lupus St, Pimlico, London', 0,
+   'sensory_session', 0,
    'https://www.westminster.gov.uk/event/sensory-stay-and-play-pimlico-library', 0, 11),
   ((select place_id from places where name = 'Mayfair Library'),
    'Sensory Stay and Play at Mayfair Library', 'Soothing and nurturing sessions that allow children to engage with other SEND children in a calming environment',
-   'sensory_session', '25 South Audley St, London', 0,
+   'sensory_session', 0,
    'https://www.westminster.gov.uk/event/sensory-stay-and-play-mayfair-library', 0, 4),
   ((select place_id from places where name = 'Paddington Children''s Library'),
    'Colouring, Craft and Story Time', 'Volunteer-led session for colouring, crafts, and a story to enjoy together',
-   'craft_session', 'Paddington, London', 0,
+   'craft_session', 0,
    null, 0, 5);
 
 insert into activity_sessions (activity_id, start_date, start_time, end_time, recurrence_rule)
