@@ -1,4 +1,4 @@
-import { Register, Home, Login } from "./pages";
+import { Register, Home, Login, Search, Saved } from "./pages";
 // import { Home, Login, Register, Results, Saved, Search, Account } from "./pages";
 import Navbar from "./components/Navbar";
 import { Route, Routes } from "react-router";
@@ -17,6 +17,9 @@ export default function App(){
         
         <Route path='/' element={<Navbar />}>
             <Route index element={<Home />} />
+        <Route path='search' element={<Search />}/>
+        <Route path='Saved' element={<Saved />}/>
+
         </Route>
 
         <Route path='*' element={<h1>Page Not Found!</h1>} />        
