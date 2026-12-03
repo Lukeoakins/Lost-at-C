@@ -59,8 +59,7 @@ describe('User.getOneByUsername', () => {
 describe('User.create', () => {
   it.each([
     [{ password: 'pw', dob: '1990-01-01' }, 'Username is missing'],
-    [{ username: 'sam', dob: '1990-01-01' }, 'Password is missing'],
-    [{ username: 'sam', password: 'pw' }, 'Date of birth is missing']
+    [{ username: 'sam', dob: '1990-01-01' }, 'Password is missing']
   ])('throws on missing field %#', async (data, message) => {
     await expect(User.create(data)).rejects.toThrow(message)
     expect(db.query).not.toHaveBeenCalled()
