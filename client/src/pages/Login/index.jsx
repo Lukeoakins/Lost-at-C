@@ -1,7 +1,9 @@
 import React from 'react'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
+import { View, Text, TextInput, Pressable, StyleSheet, Platform } from "react-native";
 import { useAuth } from '../../contexts/AuthContexts'
+
 
 export default function Login(){
     const[username,setUsername] = useState("")
@@ -9,23 +11,25 @@ export default function Login(){
     const { login } = useAuth();
 
 
-    function handleSubmit(e){
+    async function handleSubmit(e){
         e.preventDefault()
-        login(username,password)
+        try {
+            await login(username,password) 
+            navigate("/")
+        } catch (err) {
+            console.log(err.message)
+        }
     }
-    return (
-        <div>
 
-            <form onSubmit={handleSubmit}>
-                <label>
-                <input type='text' value={username} onChange={(e) => setUsername(e.target.value)} />
-                </label>
-                <label>
-                <input type='password' value={password} onChange={(e) => setPassword(e.target.value)} />
-                </label>
-                <button type="submit">log-in</button>
-                <p> if you do not have an account <Link to='/Register'>Register here</Link></p>
-            </form>
-        </div>
+    return (
+        <View>
+
+            <View>
+                <TextInput value={username} onChangeText={setUsername} />
+                <TextInput value={password} onChangeText={setPassword} />
+                <Pressable onPress={handleSubmit}>log-in</Pressable>
+                <Text> if you do not have an account <Link to='/Register'>Register here</Link></Text>
+            </View>
+        </View>
         )
 }
