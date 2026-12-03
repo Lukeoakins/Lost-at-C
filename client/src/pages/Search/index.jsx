@@ -1,6 +1,5 @@
 import React from 'react'
 import { Checklist, SearchForm } from '../../components'
-import './style.css'
 
 export default function Search() {
 

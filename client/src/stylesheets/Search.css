@@ -1,10 +1,14 @@
-@import url("https://fonts.googleapis.com/css2?family=Lilita+One&display=swap");
 
 /* Styling the page */
 #search-page {
-  background: #d6e8ff;
-  min-height: 100%;
-}
+  display: flex;
+  flex-direction: column;
+  gap: 20px;                 /* space between the search bar and the pills */
+
+  max-width: 480px;
+  margin: 0 auto;            /* centre the column on wide screens */
+  padding: 16px;
+}  
 
 /* styling the Search Form */
 #form-container {
@@ -23,7 +27,7 @@
 
 form {
     display: flex;
-    justify-content: space-between;
+    width: 100%;
 }
 
 

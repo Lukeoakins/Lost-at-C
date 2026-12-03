@@ -4,6 +4,7 @@ import Navbar from "./components/Navbar";
 import { Route, Routes } from "react-router";
 import { useAuth } from "./contexts/AuthContexts";
 import "./stylesheets/App.css"
+import "./stylesheets/Search.css"
 
 export default function App(){
     const { user, logout } = useAuth();
