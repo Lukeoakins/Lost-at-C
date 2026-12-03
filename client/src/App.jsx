@@ -3,6 +3,7 @@ import { Register, Home, Login, Search, Saved } from "./pages";
 import Navbar from "./components/Navbar";
 import { Route, Routes } from "react-router";
 import { useAuth } from "./contexts/AuthContexts";
+import "./stylesheets/App.css"
 
 export default function App(){
     const { user, logout } = useAuth();

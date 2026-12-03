@@ -24,21 +24,30 @@ export default function Register(){
 
     }
     return (
+        <>
         <div>
+            <div className='logoContainer'>
+            <h1 className='logo'>SENDsearch</h1>
+            </div>
 
             <form onSubmit={handleSubmit}>
-                <label>
-                <input type='text' value={username} onChange={(e) => setUsername(e.target.value)} />
-                </label>
-                <label>
-                <input type='password' value={password} onChange={(e) => setPassword(e.target.value)} />
-                </label>
-                <label>
-                    <input type='date' value={dob} onChange={(e) => setdob(e.target.value)} />
-                </label>
+                <div className='inputForms'>
+                    <label className='usernameForm'>
+                    <input type='text' value={username} placeholder='Username' onChange={(e) => setUsername(e.target.value)} />
+                    </label>
+                    <label className='passwordForm'>
+                    <input type='password' value={password} placeholder='Password' onChange={(e) => setPassword(e.target.value)} />
+                    </label>
+                
+                    <label className='dateForm'>
+                        <input type='date' value={dob} onChange={(e) => setdob(e.target.value)} />
+                    </label>
+                </div>
                 <button type="submit">Register</button>
                 <p>Already have an account? <Link to='/'>Log-in here</Link></p>
+                
             </form>
         </div>
+        </>
         )
 }
