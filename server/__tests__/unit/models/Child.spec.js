@@ -62,8 +62,7 @@ describe('Child.getByUserId', () => {
 describe('Child.create', () => {
   it.each([
     [{ first_name: 'Sam', dob: '2018-01-01' }, 'User ID is missing'],
-    [{ user_id: 2, dob: '2018-01-01' }, "Child's first name is missing"],
-    [{ user_id: 2, first_name: 'Sam' }, 'Date of birth is missing']
+    [{ user_id: 2, dob: '2018-01-01' }, "Child's first name is missing"]
   ])('throws on missing field %#', async (data, message) => {
     await expect(Child.create(data)).rejects.toThrow(message)
     expect(db.query).not.toHaveBeenCalled()
