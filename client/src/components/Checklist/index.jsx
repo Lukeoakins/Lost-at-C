@@ -1,19 +1,18 @@
 import React, { useState } from 'react'
 import AddToSearch from '../AddToSearch'
 
-
 export default function Checklist(handleAdd) {
 
   return (
     <>
         <div className='tabs'>
             <ul>
-                <li>Wheelchair <AddToSearch handleAdd={handleAdd}/></li>
-                <li>Outdoors <AddToSearch handleAdd={handleAdd}/></li>
-                <li>Indoors <AddToSearch handleAdd={handleAdd}/></li>
-                <li>Museum <AddToSearch handleAdd={handleAdd}/></li>
-                <li>Group session <AddToSearch handleAdd={handleAdd}/></li>
-                <li>Arts & Crafts <AddToSearch handleAdd={handleAdd}/></li>
+                <li className='tags'>Wheelchair <AddToSearch handleAdd={handleAdd}/></li>
+                <li className='tags'>Outdoors <AddToSearch handleAdd={handleAdd}/></li>
+                <li className='tags'>Indoors <AddToSearch handleAdd={handleAdd}/></li>
+                <li className='tags'>Museum <AddToSearch handleAdd={handleAdd}/></li>
+                <li className='tags'>Group session <AddToSearch handleAdd={handleAdd}/></li>
+                <li className='tags'>Arts & Crafts <AddToSearch handleAdd={handleAdd}/></li>
             </ul>
 
         </div>

@@ -18,10 +18,18 @@ export default function SearchForm({handleSearch}) {
 
   return (
     <>
-        <form onSubmit={handleSubmit}> 
-            <input type='text'  onChange={handleInput} value={inputValue} required/>
-            <input type='submit' value='Search'/>
-        </form>
+        <div id='form-container'>
+            <form onSubmit={handleSubmit}> 
+                <input type='text'  
+                    onChange={handleInput} 
+                    value={inputValue}  
+                    placeholder='Search for activities'  
+                    className='search-bar'
+                    required
+                />
+                <input type='submit' value='Search' className='submit-button'/>
+            </form>
+        </div>
     </>
   )
 }

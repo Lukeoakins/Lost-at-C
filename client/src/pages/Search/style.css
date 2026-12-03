@@ -1,0 +1,97 @@
+@import url("https://fonts.googleapis.com/css2?family=Lilita+One&display=swap");
+
+/* Styling the page */
+#search-page {
+  background: #d6e8ff;
+  min-height: 100%;
+}
+
+/* styling the Search Form */
+#form-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+
+    font-family: "Lilita One", system-ui, sans-serif;
+
+    background: #f4f9ff;
+    box-sizing: border-box;
+    border-radius: 30px;
+
+}
+
+form {
+    display: flex;
+    justify-content: space-between;
+}
+
+
+.search-bar {
+    min-width: 0;
+    height: 45px;
+    width: 300px;
+
+    border: none;
+    border-radius: 10px;
+    outline: none;
+
+    padding-left: 15px;
+    padding-right: 15px;
+    box-sizing: border-box;
+
+    background: lightskyblue;
+    font-size: 20px;
+    font-family: inherit;
+    color: #333;
+}
+
+.submit-button {
+    height: 45px;
+    padding-left: 15px;
+    padding-right: 15px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: lightskyblue;
+    font-family: inherit;
+    font-size: 20px;
+    color: #333;
+}
+/* styling the tags - Checklist */
+
+.tabs {
+    display: flex;
+    box-sizing: border-box;
+    border-radius: 5%;
+    background: lightblue;
+    max-width: 480px;
+    font-family: "Lilita One", system-ui, sans-serif;
+
+    padding-left: 15px;
+    padding-right: 15px;
+
+}
+
+.tabs ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px 24px;
+}
+
+.tags {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+
+    border: none;
+    border-radius: 10%;
+
+    background: grey;
+    font-size: 15px;
+    font-weight: bold;
+
+}

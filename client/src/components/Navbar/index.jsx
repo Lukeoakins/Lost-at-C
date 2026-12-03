@@ -4,7 +4,6 @@ import { CiHome , CiSearch, CiHeart, CiChat1 } from "react-icons/ci";
 import './style.css'
 
 
-
 export default function Navbar() {
 
   return (
