@@ -218,7 +218,7 @@ describe('User Endpoints', () => {
                 .send({ needs_quiet_environment: false })
 
             expect(res.statusCode).toBe(400)
-            expect(res.body).toHaveProperty('error') // primary key violation
+            expect(res.body).toHaveProperty('error') 
         })
 
         it('should return 400 when the user does not exist', async () => {
@@ -227,7 +227,7 @@ describe('User Endpoints', () => {
                 .send({ needs_quiet_environment: true })
 
             expect(res.statusCode).toBe(400)
-            expect(res.body).toHaveProperty('error') // foreign key violation
+            expect(res.body).toHaveProperty('error') 
         })
     })   
 
@@ -274,8 +274,8 @@ describe('User Endpoints', () => {
             expect(res.statusCode).toBe(200)
             expect(res.body).toMatchObject({
                 needs_step_free_access: true,
-                needs_quiet_environment: false,       // was true before the patch
-                needs_low_sensory_environment: false  // was true before the patch
+                needs_quiet_environment: false,       
+                needs_low_sensory_environment: false  
             })
         })
 
