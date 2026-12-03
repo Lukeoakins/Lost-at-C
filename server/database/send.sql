@@ -14,14 +14,15 @@ drop table if exists children               cascade;
 drop table if exists users                  cascade;
 
 create table users (
-  user_id       uuid primary key default gen_random_uuid(),
+  user_id       bigint generated always as identity primary key,
   username      varchar not null unique,
   password_hash varchar not null,
+  date_of_birth date,
   created_at    timestamptz not null default now()
 );
 
 create table user_preferences (
-  user_id                       uuid primary key references users (user_id) on delete cascade,
+  user_id                       bigint primary key references users (user_id) on delete cascade,
   needs_quiet_environment       boolean,
   needs_low_sensory_environment boolean,
   needs_step_free_access        boolean,
@@ -31,8 +32,8 @@ create table user_preferences (
 );
 
 create table children (
-  child_id               uuid primary key default gen_random_uuid(),
-  user_id                uuid not null references users (user_id) on delete cascade,
+  child_id               bigint generated always as identity primary key,
+  user_id                bigint not null references users (user_id) on delete cascade,
   first_name             varchar,
   date_of_birth          date,
   additional_information text,
@@ -41,7 +42,7 @@ create table children (
 create index children_user_id_idx on children (user_id);
 
 create table child_preferences (
-  child_id                      uuid primary key references children (child_id) on delete cascade,
+  child_id                      bigint primary key references children (child_id) on delete cascade,
   needs_quiet_environment       boolean,
   needs_low_sensory_environment boolean,
   needs_step_free_access        boolean,
@@ -57,6 +58,8 @@ create table places (
   place_type     varchar not null,
   address        text not null,
   postcode       varchar,
+  latitude       double precision check (latitude  between -90  and 90),
+  longitude      double precision check (longitude between -180 and 180),
   telephone      varchar,
   email          varchar,
   website        text,
@@ -83,7 +86,6 @@ create table activities (
   name          varchar not null,
   description   text not null,
   activity_type varchar not null,
-  address       text,
   price         numeric(10, 2) check (price >= 0),
   currency      char(3) not null default 'GBP',
   booking_url   text,
@@ -127,7 +129,7 @@ create unique index listings_activity_uidx on listings (activity_id) where activ
 
 create table reviews (
   review_id   bigint generated always as identity primary key,
-  user_id     uuid not null references users (user_id) on delete cascade,
+  user_id     bigint not null references users (user_id) on delete cascade,
   place_id    bigint references places (place_id) on delete cascade,
   activity_id bigint references activities (activity_id) on delete cascade,
   rating      smallint not null check (rating between 1 and 5),
