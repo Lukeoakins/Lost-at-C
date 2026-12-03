@@ -1,7 +1,7 @@
-
 import OpenAI from "openai";
 import dotenv from "dotenv";
 import { pipeline } from "@xenova/transformers";
+import db from "../database/connect.js";
 
 dotenv.config({ path: "../.env" });
 
@@ -70,7 +70,17 @@ function cosineSimilarity(a, b) {
     return dotProduct / (magnitudeA * magnitudeB);
 }
 
-// 5. Ask a question
+// 5. Retrieve database information from Supabase
+async function retrieveDatabaseData() {
+
+    const result = await db.query(
+        "SELECT * FROM activities"
+    );
+
+    return result.rows;
+}
+
+// 6. Ask a question
 async function askQuestion(question, docEmbeddings) {
 
     // Generate question embedding locally
@@ -91,19 +101,40 @@ async function askQuestion(question, docEmbeddings) {
 
     const retrievedDocument = documents[bestIndex];
 
+    // Retrieve database records
+    const databaseResults = await retrieveDatabaseData();
+
+    // Combine document and database context
+    const context = `
+        DOCUMENT CONTEXT:
+        ${retrievedDocument}
+
+        DATABASE CONTEXT:
+        ${JSON.stringify(databaseResults, null, 2)}
+    `;
+
     // Generate answer using retrieved context
     const answer = await client.responses.create({
         model: "gpt-4.1-mini",
+
         instructions: `
             You are a helpful assistant.
 
             Answer the user's question using the supplied context.
+
+            Use both document and database information where relevant.
+
+            Do not invent activities or information that is not
+            present in the supplied context.
+
             If the context does not contain the answer,
             say that you do not have enough information.
+            Do not offer to help find more information on stuff you dont have enough information on 
         `,
+
         input: `
             Context:
-            ${retrievedDocument}
+            ${context}
 
             Question:
             ${question}
@@ -113,12 +144,12 @@ async function askQuestion(question, docEmbeddings) {
     return answer.output_text;
 }
 
-// 6. Run chatbot
+// 7. Run chatbot
 async function main() {
 
     const docEmbeddings = await generateEmbeddings();
 
-    const question = "What is SEND?";
+    const question = "any activities in pimlico?";
 
     const answer = await askQuestion(question, docEmbeddings);
 
