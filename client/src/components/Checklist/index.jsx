@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import AddToSearch from '../AddToSearch'
 
+
 export default function Checklist(handleAdd) {
 
   return (
@@ -14,6 +15,7 @@ export default function Checklist(handleAdd) {
                 <li>Group session <AddToSearch handleAdd={handleAdd}/></li>
                 <li>Arts & Crafts <AddToSearch handleAdd={handleAdd}/></li>
             </ul>
+
         </div>
         <div>
             <h2>Send Accessibility </h2>

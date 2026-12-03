@@ -10,12 +10,15 @@ export default function AddToSearch() {
     }
   return (
     <>
+        <span>
         <input type="checkbox" 
             name="addFilter"
             id="addFilter"
             checked={addFilter}
             onChange={handleAdd}
         />
+        </span>
+
     </>
     )
 }
