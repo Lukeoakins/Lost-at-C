@@ -124,4 +124,4 @@ async function me(req, res) {
 
 module.exports = {
     register, login,getUserId,createUserPreference,updateUserPreference,me
-}                  
+} 
