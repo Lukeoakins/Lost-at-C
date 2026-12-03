@@ -1,6 +1,6 @@
-
-require('dotenv').config()
-
+require("dotenv").config({
+    path: require("path").resolve(__dirname, "../.env")
+});
 const { Pool } = require('pg')
 
 const connectionString = process.env.NODE_ENV === 'test'
