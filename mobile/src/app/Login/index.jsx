@@ -1,6 +1,6 @@
 import React from 'react'
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useRouter } from "expo-router"
 import { View, Text, TextInput, Pressable, StyleSheet, Platform } from "react-native";
 import { useAuth } from '../../contexts/AuthContexts'
 
@@ -9,13 +9,12 @@ export default function Login(){
     const[username,setUsername] = useState("")
     const[password, setPassword] = useState("")
     const { login } = useAuth();
+    const router = useRouter()
 
-
-    async function handleSubmit(e){
-        e.preventDefault()
+    async function handleSubmit(){
         try {
             await login(username,password) 
-            navigate("/")
+            router.replace("/Login")
         } catch (err) {
             console.log(err.message)
         }
@@ -25,10 +24,10 @@ export default function Login(){
         <View>
 
             <View>
-                <TextInput value={username} onChangeText={setUsername} />
-                <TextInput value={password} onChangeText={setPassword} />
-                <Pressable onPress={handleSubmit}>log-in</Pressable>
-                <Text> if you do not have an account <Link to='/Register'>Register here</Link></Text>
+                <TextInput value={username} onChangeText={setUsername} placeholder='Username'/>
+                <TextInput value={password} onChangeText={setPassword} placeholder='Password'/>
+                <Pressable onPress={handleSubmit}><Text>log-in</Text></Pressable>
+                <Text> if you do not have an account <Link href='/Register'>Register here</Link></Text>
             </View>
         </View>
         )

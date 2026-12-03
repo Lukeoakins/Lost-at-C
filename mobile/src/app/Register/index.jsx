@@ -1,24 +1,23 @@
 import React from 'react'
 import { useEffect, useState } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { Link, useRouter } from 'expo-router'
 import { View, Text, TextInput, Pressable, StyleSheet, Platform } from "react-native";
 import { useAuth } from '../../contexts/AuthContexts'
 
 
 
 export default function Register(){
-    const navigate = useNavigate();
     const[username,setUsername] = useState("")
     const[password, setPassword] = useState("")
     const[dob, setdob] = useState("")
     const { register } = useAuth();
+    const router = useRouter()
 
 
-    async function handleSubmit(e){
-        e.preventDefault()
+    async function handleSubmit(){
         try {
             await register(username,password,dob) 
-            navigate("/")
+            router.replace("/Login")
         } catch (err) {
             console.log(err.message)
         }
@@ -26,29 +25,29 @@ export default function Register(){
     }
     return (
         <>
-        <view>
-            <view className='logoContainer'>
-            <h1 className='logo'>SENDsearch</h1>
-            </view>
+        <View>
+            <View className='logoContainer'>
+            <Text className='logo'>SENDsearch</Text>
+            </View>
 
-            <form onSubmit={handleSubmit}>
-                <view className='inputForms'>
-                    <label className='usernameForm'>
-                    <input type='text' value={username} placeholder='Username' onChange={(e) => setUsername(e.target.value)} />
-                    </label>
-                    <label className='passwordForm'>
-                    <input type='password' value={password} placeholder='Password' onChange={(e) => setPassword(e.target.value)} />
-                    </label>
+            <View>
+                <View className='inputForms'>
+                    <View className='usernameForm'>
+                    <TextInput value={username} placeholder='Username' onChangeText={setUsername} />
+                    </View>
+                    <View className='passwordForm'>
+                    <TextInput value={password} placeholder='Password' onChangeText={setPassword} secureTextEntry />
+                    </View>
                 
                     {/* <label className='dateForm'>
                         <input type='date' value={dob} onChange={(e) => setdob(e.target.value)} />
                     </label> */}
-                </view>
-                <button type="submit">Register</button>
-                <p>Already have an account? <Link to='/'>Log-in here</Link></p>
+                </View>
+                <Pressable onPress={handleSubmit}><Text>Register</Text></Pressable>
+                <Text>Already have an account? <Link href='/Login'>Log-in here</Link></Text>
                 
-            </form>
-        </view>
+            </View>
+        </View>
         </>
         )
 }
