@@ -42,9 +42,6 @@ class Child {
             throw new Error("Child's first name is missing");
         }
 
-        if (!data.dob) {
-            throw new Error("Date of birth is missing");
-        }
 
         const response = await db.query(
             `INSERT INTO children
@@ -54,7 +51,7 @@ class Child {
             [
                 data.user_id,
                 data.first_name,
-                data.dob,
+                data.dob || null,
                 data.additional_information || null
             ]
         );
@@ -73,7 +70,7 @@ class Child {
             [
                 id,
                 data.first_name,
-                data.dob,
+                data.dob || null,
                 data.additional_information || null
             ]
         );

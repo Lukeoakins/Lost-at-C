@@ -17,7 +17,7 @@ create table users (
   user_id       bigint generated always as identity primary key,
   username      varchar not null unique,
   password_hash varchar not null,
-  --date_of_birth date,
+  date_of_birth date,
   created_at    timestamptz not null default now()
 );
 
@@ -35,7 +35,7 @@ create table children (
   child_id               bigint generated always as identity primary key,
   user_id                bigint not null references users (user_id) on delete cascade,
   first_name             varchar,
-  --date_of_birth          date,
+  date_of_birth          date,
   additional_information text,
   created_at             timestamptz not null default now()
 );

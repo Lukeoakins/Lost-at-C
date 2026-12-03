@@ -45,16 +45,14 @@ class User {
             throw new Error("Password is missing");
         }
 
-        if (!data.dob) {
-            throw new Error("Date of birth is missing");
-        }
+
 
         const response = await db.query(
             `INSERT INTO users 
             (username, password_hash, date_of_birth) 
             VALUES ($1, $2, $3) 
             RETURNING *`,
-            [data.username, data.password, data.dob]
+            [data.username, data.password, data.dob || null]
         );
 
         return new User(response.rows[0]);
