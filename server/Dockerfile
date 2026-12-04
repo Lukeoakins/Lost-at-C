@@ -3,10 +3,10 @@ FROM node:22-slim
 
 WORKDIR /app/server
 
-COPY server/package*.json ./
+COPY package*.json ./
 RUN npm ci
 
-COPY server/ .
+COPY . .
 
 ENV NODE_ENV=production
 
