@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { Link, useRouter } from "expo-router"
 import { View, Text, TextInput, Pressable, StyleSheet, Platform } from "react-native";
 import { useAuth } from '../../contexts/AuthContexts'
+import { globalStyles } from "../../constants/appTheme"
 
 
 export default function Login(){
@@ -14,7 +15,7 @@ export default function Login(){
     async function handleSubmit(){
         try {
             await login(username,password) 
-            router.replace("/Login")
+            router.replace("/Home")
         } catch (err) {
             console.log(err.message)
         }
@@ -24,10 +25,10 @@ export default function Login(){
         <View>
 
             <View>
-                <TextInput value={username} onChangeText={setUsername} placeholder='Username'/>
-                <TextInput value={password} onChangeText={setPassword} placeholder='Password'/>
-                <Pressable onPress={handleSubmit}><Text>log-in</Text></Pressable>
-                <Text> if you do not have an account <Link href='/Register'>Register here</Link></Text>
+                <TextInput value={username} onChangeText={setUsername} placeholder='Username' style={globalStyles.input} />
+                <TextInput value={password} onChangeText={setPassword} placeholder='Password' style={globalStyles.input} />
+                <Pressable onPress={handleSubmit} style={{marginTop:30 }}><Text>log-in</Text></Pressable>
+                <Text style={{marginTop:30 }}> if you do not have an account <Link href='/Register'>Register here</Link></Text>
             </View>
         </View>
         )
