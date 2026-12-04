@@ -1,14 +1,8 @@
 
 const db = require("../database/connect");
-const OpenAI = require("openai");
-const { pipeline } = require("@xenova/transformers");
 const dotenv = require("dotenv");
 
 dotenv.config();
-
-const client = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY
-});
 
 class Chatbot {
 
@@ -29,16 +23,51 @@ class Chatbot {
         `
     ];
 
-    // Initialise the embedding model
-    static extractorPromise = pipeline(
-        "feature-extraction",
-        "Xenova/all-MiniLM-L6-v2"
-    );
+    // Lazy-load OpenAI client
+    static clientPromise = null;
+
+    static async getClient() {
+
+        if (!this.clientPromise) {
+
+            this.clientPromise = import("openai").then(({ default: OpenAI }) => {
+
+                return new OpenAI({
+                    apiKey: process.env.OPENAI_API_KEY
+                });
+
+            });
+        }
+
+        return this.clientPromise;
+    }
+
+    // Lazy-load embedding model
+    static extractorPromise = null;
+
+    static async getExtractor() {
+
+        if (!this.extractorPromise) {
+
+            this.extractorPromise = import("@xenova/transformers").then(
+                async ({ pipeline }) => {
+
+                    return pipeline(
+                        "feature-extraction",
+                        "Xenova/all-MiniLM-L6-v2"
+                    );
+
+                }
+            );
+        }
+
+        return this.extractorPromise;
+    }
 
     // Generate embeddings for the knowledge base
     static async generateEmbeddings() {
 
-        const extractor = await this.extractorPromise;
+        const extractor = await this.getExtractor();
         const embeddings = [];
 
         for (const document of this.documents) {
@@ -54,8 +83,20 @@ class Chatbot {
         return embeddings;
     }
 
-    // Store the generated embeddings
-    static docEmbeddingsPromise = this.generateEmbeddings();
+    // Store embeddings without generating them immediately
+    static docEmbeddingsPromise = null;
+
+    // Generate embeddings only when required
+    static async getDocEmbeddings() {
+
+        if (!this.docEmbeddingsPromise) {
+
+            this.docEmbeddingsPromise = this.generateEmbeddings();
+
+        }
+
+        return this.docEmbeddingsPromise;
+    }
 
     // Calculate cosine similarity between two embeddings
     static cosineSimilarity(a, b) {
@@ -104,9 +145,11 @@ class Chatbot {
     // Main chatbot function
     static async askQuestion(question) {
 
-        // Initialise the embedding model and retrieve document embeddings
-        const extractor = await this.extractorPromise;
-        const docEmbeddings = await this.docEmbeddingsPromise;
+        // Initialise the embedding model
+        const extractor = await this.getExtractor();
+
+        // Retrieve or generate document embeddings
+        const docEmbeddings = await this.getDocEmbeddings();
 
         // Generate an embedding for the user's question
         const output = await extractor(question, {
@@ -116,7 +159,7 @@ class Chatbot {
 
         const questionEmbedding = Array.from(output.data);
 
-        // Compare the question embedding with document embeddings
+        // Compare question embedding with document embeddings
         const scores = docEmbeddings.map(docEmbedding =>
             this.cosineSimilarity(questionEmbedding, docEmbedding)
         );
@@ -137,6 +180,9 @@ class Chatbot {
             ACTIVITIES FROM DATABASE:
             ${JSON.stringify(activities, null, 2)}
         `;
+
+        // Initialise OpenAI client
+        const client = await this.getClient();
 
         // Generate an answer using OpenAI
         const response = await client.responses.create({
