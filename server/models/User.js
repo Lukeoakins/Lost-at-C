@@ -114,6 +114,19 @@ class User {
         return response.rows[0];
     }
 
+    static async getAllUserPreferences() {
+        const response = await db.query(
+            `SELECT 
+                up.*,
+                u.username
+            FROM user_preferences up
+            JOIN users u ON up.user_id = u.user_id
+            ORDER BY up.user_id ASC`
+        );
+
+        return response.rows;
+    }
+
 }
 
 module.exports = User;
