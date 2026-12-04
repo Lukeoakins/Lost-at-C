@@ -3,15 +3,13 @@ name: Backend Testing CI/CD
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
     paths:
       - 'server/**'
       - '.github/workflows/**'
 
   pull_request:
-    branches:
-      - main
+    branches: [main]
     paths:
       - 'server/**'
       - '.github/workflows/**'
@@ -27,14 +25,18 @@ jobs:
       run:
         working-directory: ./server
 
+    env:
+      NODE_ENV: test
+      DB_TEST_URL: ${{ secrets.DB_TEST_URL }}
+
     steps:
-      - name: Checkout repo
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Use Node.js
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: 22
           cache: npm
           cache-dependency-path: server/package-lock.json
 
