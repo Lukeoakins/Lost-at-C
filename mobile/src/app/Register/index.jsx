@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { Link, useRouter } from 'expo-router'
 import { View, Text, TextInput, Pressable, StyleSheet, Platform } from "react-native";
 import { useAuth } from '../../contexts/AuthContexts'
+import { globalStyles } from '../../constants/appTheme';
 
 
 
@@ -33,10 +34,10 @@ export default function Register(){
             <View>
                 <View className='inputForms'>
                     <View className='usernameForm'>
-                    <TextInput value={username} placeholder='Username' onChangeText={setUsername} />
+                    <TextInput value={username} placeholder='Username' onChangeText={setUsername} style={globalStyles.input} />
                     </View>
                     <View className='passwordForm'>
-                    <TextInput value={password} placeholder='Password' onChangeText={setPassword} secureTextEntry />
+                    <TextInput value={password} placeholder='Password' onChangeText={setPassword}  style={globalStyles.input} secureTextEntry/>
                     </View>
                 
                     {/* <label className='dateForm'>
