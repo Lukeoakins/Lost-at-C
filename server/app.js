@@ -3,6 +3,7 @@ const cors = require('cors')
 
 const userRouter = require('./routers/user');
 const childRouter = require('./routers/child');
+const chatbotRouter = require('./routers/chatbot')
 // const questionRouter = require('./routers/question');
 // const statRouter = require('./routers/stat');
 
@@ -21,6 +22,7 @@ app.get("/", (req, res) => {
 
 app.use('/users', userRouter)
 app.use('/children', childRouter)
+app.use('/chatbot',chatbotRouter)
 // app.use('/question',questionRouter)
 // app.use('/stats',statRouter)
 
