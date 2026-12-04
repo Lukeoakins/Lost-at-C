@@ -5,12 +5,12 @@ import { View, Text, TextInput, Pressable, StyleSheet, Platform } from "react-na
 import { useAuth } from '../../contexts/AuthContexts'
 import { globalStyles } from "../../constants/appTheme"
 
-export function Home() {
+export default function Home() {
     return (
-        <>
-        <TextInput href='/Login'>Login</TextInput>
+        <View >
+        <Link href='/Login'>Login</Link>
         <Text>Home Page</Text>
-        <TextInput href='/Results'>Result</TextInput>
-        </>
+        <Link href='/Results'>Result</Link>
+        </View>
     )
 }
