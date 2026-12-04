@@ -1,15 +1,15 @@
 {
-   "scripts": {
-      "dev": "nodemon server/index.js",
-      "start": "node server/index.js",
-      "setup-db": "node database/setup.js",
-      "test": "jest --watchAll --detectOpenHandles --runInBand --verbose",
-      "unitTests": "jest --testPathPatterns=/unit/ --watchAll --verbose",
-      "integrationTests": "jest --testPathPatterns=/integration/ --watchAll --detectOpenHandles --runInBand --verbose",
-      "coverage": "jest --coverage --testPathPatterns=/unit/",
-      "total-coverage": "jest --coverage --runInBand --detectOpenHandles",
-      "setup-test-db": "cross-env NODE_ENV=test node database/setup.js"
-   },
+"scripts": {
+  "dev": "nodemon server/index.js",
+  "start": "node server/index.js",
+  "setup-db": "node database/setup.js",
+  "test": "jest --detectOpenHandles --runInBand --verbose",
+  "unitTests": "jest --testPathPatterns=/unit/ --verbose",
+  "integrationTests": "jest --testPathPatterns=/integration/ --detectOpenHandles --runInBand --verbose",
+  "coverage": "jest --coverage --testPathPatterns=/unit/",
+  "total-coverage": "jest --coverage --runInBand --detectOpenHandles",
+  "setup-test-db": "cross-env NODE_ENV=test node database/setup.js"
+},
    "devDependencies": {
       "cross-env": "^10.1.0",
       "jest": "^30.5.2",
