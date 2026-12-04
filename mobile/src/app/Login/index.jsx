@@ -29,6 +29,7 @@ export default function Login(){
                 <TextInput value={password} onChangeText={setPassword} placeholder='Password' style={globalStyles.input} />
                 <Pressable onPress={handleSubmit} style={{marginTop:30 }}><Text>log-in</Text></Pressable>
                 <Text style={{marginTop:30 }}> if you do not have an account <Link href='/Register'>Register here</Link></Text>
+                <Link href="/home">home here</Link>            
             </View>
         </View>
         )
