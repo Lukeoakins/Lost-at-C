@@ -1,7 +1,11 @@
-import React, { useState, useEffect } from 'react'
 import { View, Text } from 'react-native'
+import { useCard } from '../../contexts/CardsContexts'
 
-export default function EventView({cards}) {
+
+export default function EventView() {
+
+  const { cards } = useCard()
+  
  //need a favorite function
   return (
     <View>
