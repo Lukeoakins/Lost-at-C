@@ -7,23 +7,33 @@ dotenv.config();
 class Chatbot {
 
     // Documents used as the knowledge base for RAG
-    static documents = [
-        `
-        Special Educational Needs and Disabilities (SEND) refers to
-        children and young people who have a learning difficulty or
-        disability that means they need additional support.
+static documents = [
+    `
+    Special Educational Needs and Disabilities (SEND) refers to
+    children and young people who have a learning difficulty or
+    disability that means they need additional support.
+    `,
+    `
+    Children with SEND can have different sensory requirements.
+    Some children may benefit from quiet environments with low
+    sensory stimulation. This can include reduced background noise,
+    limited crowds and fewer overwhelming visual distractions.
+    `,
+    `
+    Accessibility is important when selecting activities for
+    children with SEND. Some children may require step-free access,
+    wheelchair accessibility or facilities that accommodate
+    different physical needs.
+    `,
+    `
+    Some children with SEND may benefit from activities supported
+    by staff who have experience or training in supporting
+    additional needs. Staff should be able to understand individual
+    requirements and provide appropriate assistance.
+    `
+];
 
-        Children with SEND can have different accessibility and
-        sensory requirements. Some may benefit from quiet environments,
-        low sensory stimulation, trained staff, step-free access,
-        communication support and smaller groups.
 
-        Activities should be considered according to each child's
-        individual needs and preferences.
-        `
-    ];
-
-    // Lazy-load OpenAI client
     static clientPromise = null;
 
     static async getClient() {
@@ -42,7 +52,6 @@ class Chatbot {
         return this.clientPromise;
     }
 
-    // Lazy-load embedding model
     static extractorPromise = null;
 
     static async getExtractor() {
@@ -83,7 +92,7 @@ class Chatbot {
         return embeddings;
     }
 
-    // Store embeddings without generating them immediately
+
     static docEmbeddingsPromise = null;
 
     // Generate embeddings only when required
