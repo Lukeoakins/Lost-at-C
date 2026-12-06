@@ -2,7 +2,7 @@
 import { StyleSheet } from "react-native";
 
 export const colors = {
-    background: '#a0a0b0'
+    background: '#C1DDFF'
 }
 
 export const globalStyles = StyleSheet.create({
