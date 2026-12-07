@@ -1,12 +1,14 @@
 import { View, Text, StyleSheet, Image } from 'react-native'
+import SaveBtn from '../SaveBtn';
 
-export default function EventCards({event}) {
+export default function EventCards({event, saveEvent}) {
  
   return (
     // <View style={[styles.card, { borderLeftColor: color }]}>
         <View style={styles.card}>
           <View style={styles.sideText}>
             <Text style={styles.title}>{event.activity_name}</Text>
+            <SaveBtn saveEvent={saveEvent} />
             <Text style={styles.text}>Age: {event.age_min} - {event.age_max}</Text>
             <Text style={styles.text}>
                 {Number(event.price) === 0 ? 'Free' : `Price: £${event.price}`}
