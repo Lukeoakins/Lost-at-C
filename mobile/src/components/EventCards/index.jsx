@@ -1,10 +1,11 @@
 import { View, Text, StyleSheet, Image } from 'react-native'
+import { Link } from 'expo-router';
 import SaveBtn from '../SaveBtn';
 
 export default function EventCards({event, saveEvent}) {
  
   return (
-    // <View style={[styles.card, { borderLeftColor: color }]}>
+    <Link href='/EventPage'>
         <View style={styles.card}>
           <View style={styles.sideText}>
             <Text style={styles.title}>{event.activity_name}</Text>
@@ -18,7 +19,7 @@ export default function EventCards({event, saveEvent}) {
           <Image source={require('../../../assets/Kids Drawing and Painting Weekend Class at Sunny Art Centre.png')} style={styles.sideImage} />
 
         </View>
-    // </View>
+    </Link>
     )
 }
 
