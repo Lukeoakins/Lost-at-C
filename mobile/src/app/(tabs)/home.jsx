@@ -1,16 +1,105 @@
-import React from 'react'
-import { useEffect, useState } from 'react'
-import { Link, useRouter } from "expo-router"
-import { View, Text, TextInput, Pressable, StyleSheet, Platform } from "react-native";
-import { useAuth } from '../../contexts/AuthContexts'
-import { globalStyles } from "../../constants/appTheme"
+import { useEffect, useState } from "react";
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import MapView, { Marker } from "react-native-maps";
+
+const PLACES_URL = "https://lost-at-c.onrender.com/places";
 
 export default function Home() {
-    return (
-        <>
-        <TextInput href='/Login'>Login</TextInput>
-        <Text>Home Page</Text>
-        <TextInput href='/Results'>Result</TextInput>
-        </>
-    )
+  const [places, setPlaces] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    async function loadPlaces() {
+      try {
+        const response = await fetch(PLACES_URL);
+
+        if (!response.ok) {
+          throw new Error(`Request failed with status ${response.status}`);
+        }
+
+        const data = await response.json();
+        setPlaces(data.places ?? []);
+      } catch (err) {
+        console.error("Could not load places:", err);
+        setError("Could not load places. Check the API connection.");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadPlaces();
+  }, []);
+
+  const placesWithCoordinates = places.filter(
+    (place) =>
+      place.latitude != null &&
+      place.longitude != null &&
+      Number.isFinite(Number(place.latitude)) &&
+      Number.isFinite(Number(place.longitude))
+  );
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Places</Text>
+
+      <MapView
+        style={styles.map}
+        initialRegion={{
+          latitude: 51.515,
+          longitude: -0.15,
+          latitudeDelta: 0.09,
+          longitudeDelta: 0.09,
+        }}
+      >
+        {placesWithCoordinates.map((place) => (
+          <Marker
+            key={place.place_id}
+            coordinate={{
+              latitude: Number(place.latitude),
+              longitude: Number(place.longitude),
+            }}
+            title={place.name}
+            description={place.address}
+          />
+        ))}
+      </MapView>
+
+      {loading && (
+        <View style={styles.message}>
+          <ActivityIndicator />
+          <Text>Loading places…</Text>
+        </View>
+      )}
+
+      {!loading && error !== "" && (
+        <Text style={styles.message}>{error}</Text>
+      )}
+
+      {!loading && !error && placesWithCoordinates.length === 0 && (
+        <Text style={styles.message}>
+          No places with coordinates were returned.
+        </Text>
+      )}
+    </View>
+  );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  title: {
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    fontSize: 20,
+    fontWeight: "600",
+  },
+  map: {
+    flex: 1,
+  },
+  message: {
+    padding: 12,
+    textAlign: "center",
+  },
+});
