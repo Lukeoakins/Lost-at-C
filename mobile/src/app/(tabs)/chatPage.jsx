@@ -13,13 +13,29 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import { globalStyles, colors } from "@/styles/global";
 import { askChatbot } from "@/services/chatbot";
+import EventCards from "@/components/EventCards";
+import { setSelectedActivity } from "@/lib/selectedActivity";
+
+// Adapts a database row to the shape EventCards expects
+const toCardEvent = (a) => ({
+  activity_name: a.name,
+  age_min: a.age_min ?? 0,
+  age_max: a.age_max ?? 18,
+  price: a.price ?? 0,
+  rating: a.rating,
+});
 
 export default function ChatScreen() {
   const [input, setInput] = useState("");
   const [sent, setSent] = useState("");
   const [answer, setAnswer] = useState("");
+  const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  const saveEvent = (activity) => {
+    // your save logic here
+  };
 
   const submit = async () => {
     const question = input.trim();
@@ -28,11 +44,14 @@ export default function ChatScreen() {
     setSent(question);
     setInput("");
     setAnswer("");
+    setEvents([]);
     setError("");
     setLoading(true);
 
     try {
-      setAnswer(await askChatbot(question));
+      const { text, events } = await askChatbot(question);
+      setAnswer(text);
+      setEvents(events);
     } catch (err) {
       console.log(err);
       setError("Sorry, something went wrong. Please try again.");
@@ -53,7 +72,7 @@ export default function ChatScreen() {
         </View>
 
         <Text style={[globalStyles.title, styles.heading]}>
-          Ask TrailGuide for help!
+          Ask WonderBot for help!
         </Text>
 
         <View style={styles.inputRow}>
@@ -89,6 +108,19 @@ export default function ChatScreen() {
             <Text style={globalStyles.cardText}>{answer}</Text>
           </View>
         ) : null}
+
+        {events.map((activity) => (
+          <View
+            key={activity.activity_id}
+            style={styles.gap}
+            onTouchStart={() => setSelectedActivity(activity)}
+          >
+            <EventCards
+              event={toCardEvent(activity)}
+              saveEvent={() => saveEvent(activity)}
+            />
+          </View>
+        ))}
 
         {error ? (
           <Text style={[globalStyles.cardText, styles.gap]}>{error}</Text>

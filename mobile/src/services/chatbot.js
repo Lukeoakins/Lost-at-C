@@ -9,5 +9,9 @@ export async function askChatbot(question) {
 
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || 'Request failed');
-  return data.answer;
+
+  return {
+    text: data.answer,
+    events: data.activities ?? [],
+  };
 }
