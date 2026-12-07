@@ -6,7 +6,6 @@ export default function FilteredList() {
 
   return (
     <View>
-      <SectionList>
         <Text>SEND Accessibility</Text>
         <Link href='/quietspacePage'>
           Quiet Space
@@ -26,8 +25,6 @@ export default function FilteredList() {
         <Link href='/groupSet&SupPage'>
           Group Setting & Supervision
         </Link>
-      </SectionList>
-
     </View>
   );
 }

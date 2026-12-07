@@ -1,31 +1,21 @@
 import { globalStyles } from '@/styles/global';
-import { Text, View } from 'react-native';
-import { useState, useEffect } from 'react';
-import { Filtertags, SearchForm } from '@/components';
+import { ScrollView, Text, View } from 'react-native';
+import { useCard } from '../../contexts/CardsContexts';
+import { Filtertags, SearchForm, FilteredList, EventCards } from '@/components';
 
 export default function searchScreen() {
+  const { cards } = useCard()
 
   //This will go in the result page alogside the <EventView cards={cards}/>
-
-  //   const [cards, setCards] = useState([])
-
-  // const fetchInfo = async () => {
-  //   const response = await fetch('https://lost-at-c.onrender.com/activities')
-  //   const cardInfoData = await response.json()
-  //   // console.log(cardInfoData);
-  //   setCards(cardInfoData.activities)
-  // }
-
-  // useEffect(() => {
-  //   fetchInfo()
-  // }, [])
-  
   
   return (
-    <View style={globalStyles.container}>
+    <ScrollView style={globalStyles.container}>
       <SearchForm />
       <Filtertags />
       <FilteredList />
-    </View>
+      {cards.map(event => (
+        <EventCards key={event.activity_id} event={event} />
+      ))}
+    </ScrollView>
   );
 }
