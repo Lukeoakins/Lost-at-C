@@ -51,8 +51,10 @@ FROM new_user;
 
 
 -- 1. PLACES
+-- 1. PLACES
 INSERT INTO places (
     name, description, place_type, address, postcode,
+    latitude, longitude,
     telephone, website, is_always_open
 )
 VALUES
@@ -62,6 +64,7 @@ VALUES
     'museum',
     'Cambridge Heath Rd, Bethnal Green, London',
     'E2 9PA',
+    51.5329, -0.0555,
     '020 8983 5200',
     'https://www.vam.ac.uk/young/',
     false
@@ -72,6 +75,7 @@ VALUES
     'museum',
     'Cromwell Rd, South Kensington, London',
     'SW7 5BD',
+    51.4967, -0.1764,
     '020 7942 5000',
     'https://www.nhm.ac.uk/',
     false
@@ -82,6 +86,7 @@ VALUES
     'zoo',
     'Battersea Park, London',
     'SW11 4NJ',
+    51.4800, -0.1590,
     '020 7924 5826',
     'https://www.batterseaparkzoo.co.uk/',
     false
@@ -92,6 +97,7 @@ VALUES
     'museum',
     'Exhibition Rd, South Kensington, London',
     'SW7 2DD',
+    51.4978, -0.1745,
     '0330 058 0058',
     'https://www.sciencemuseum.org.uk/',
     false
@@ -102,6 +108,7 @@ VALUES
     'playground',
     'Chivalry Rd, London',
     'SW11 1HT',
+    51.4655, -0.1655,
     '020 7228 0278',
     'https://www.kids.org.uk/services/lady-allen-adventure-playground/',
     false
@@ -112,6 +119,7 @@ VALUES
     'park',
     'Marylebone Road, Marylebone, London',
     'NW1 5LA',
+    51.5313, -0.1570,
     '01872 263692',
     'https://www.treasuretrails.co.uk/products/things-to-do-regents-park-london',
     false
@@ -122,6 +130,7 @@ VALUES
     'arts_centre',
     'Kemble St, London',
     'WC2B 4AW',
+    51.5149, -0.1215,
     '020 8616 5990',
     'https://www.sunnyartcentre.co.uk/',
     false
@@ -132,6 +141,7 @@ VALUES
     'library',
     'Lupus St, Pimlico, London',
     'SW1V 3AT',
+    51.4900, -0.1390,
     '020 7641 6200',
     'https://www.westminster.gov.uk/library-opening-hours-and-contact-details',
     false
@@ -142,6 +152,7 @@ VALUES
     'library',
     '25 South Audley St, London',
     'W1K 2PB',
+    51.5100, -0.1535,
     '020 7641 6200',
     'https://www.westminster.gov.uk/library-opening-hours-and-contact-details',
     false
@@ -152,6 +163,7 @@ VALUES
     'library',
     'Paddington, London',
     'W2 5EA',
+    51.5208, -0.1750,
     '020 7641 6200',
     'https://www.westminster.gov.uk/library-opening-hours-and-contact-details',
     false
