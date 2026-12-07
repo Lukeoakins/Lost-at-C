@@ -72,7 +72,7 @@ export default function ChatScreen() {
         </View>
 
         <Text style={[globalStyles.title, styles.heading]}>
-          Ask WonderBot for help!
+          Ask TrailGuide for help!
         </Text>
 
         <View style={styles.inputRow}>
