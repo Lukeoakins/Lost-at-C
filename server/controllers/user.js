@@ -120,8 +120,18 @@ async function me(req, res) {
         res.status(404).json({ error: "User not found" });
     }
 }
+async function getAllUserPreferences(req, res) {
+    try {
+        const result = await User.getAllUserPreferences();
+
+        res.status(200).json(result);
+
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+}
 
 
 module.exports = {
-    register, login,getUserId,createUserPreference,updateUserPreference,me
+    register, login,getUserId,createUserPreference,updateUserPreference,me,getAllUserPreferences
 } 

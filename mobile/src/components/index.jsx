@@ -1,3 +1,7 @@
 export { default as SearchForm } from './SearchForm'
 export { default as Filtertags } from './Filtertags'
 export { default as Header } from './header'
+export { default as EventCards } from './EventCards'
+export { default as EventView } from './EventView'
+export { default as FilteredList } from './FilteredList'
+export { default as SaveBtn } from './SaveBtn'

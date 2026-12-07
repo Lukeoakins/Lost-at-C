@@ -1,6 +1,7 @@
-import Chatbot from "../models/Chatbot.js";
 
-export async function chat(req, res) {
+const Chatbot = require("../models/Chatbot");
+
+async function chat(req, res) {
 
     try {
 
@@ -26,3 +27,7 @@ export async function chat(req, res) {
 
     }
 }
+
+module.exports = {
+    chat
+};

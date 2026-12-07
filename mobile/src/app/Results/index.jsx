@@ -1,7 +1,11 @@
 import React from 'react'
+import { View } from 'react-native'
+import EventList from '../../components/EventList'
 
 export default function Results() {
   return (
-    <div>Results</div>
+    <View>
+      <EventList />
+    </View>
   )
 }
