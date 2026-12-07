@@ -9,6 +9,7 @@ drop table if exists business_opening_hours cascade;
 drop table if exists places                 cascade;
 drop table if exists businesses             cascade;
 drop table if exists child_preferences      cascade;
+drop table if exists favourites cascade;
 drop table if exists user_preferences       cascade;
 drop table if exists children               cascade;
 drop table if exists users                  cascade;
@@ -138,6 +139,13 @@ create table reviews (
   updated_at  timestamptz not null default now(),
   check (num_nonnulls(place_id, activity_id) = 1)
 );
+
+create table favourites (
+  user_id     bigint not null references users (user_id) on delete cascade,
+  activity_id bigint not null references activities (activity_id) on delete cascade,
+  primary key (user_id, activity_id)
+);
+
 create unique index reviews_user_place_uidx    on reviews (user_id, place_id)    where place_id is not null;
 create unique index reviews_user_activity_uidx on reviews (user_id, activity_id) where activity_id is not null;
 create index reviews_place_id_idx    on reviews (place_id);

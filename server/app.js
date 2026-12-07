@@ -5,7 +5,8 @@ const userRouter = require('./routers/user');
 const childRouter = require('./routers/child');
 const chatbotRouter = require('./routers/chatbot')
 const activityRouter = require("./routers/activity");
-
+const placeRouter = require("./routers/place");
+const favouriteRouter = require("./routers/favourite")
 // const questionRouter = require('./routers/question');
 // const statRouter = require('./routers/stat');
 
@@ -26,6 +27,8 @@ app.use('/users', userRouter)
 app.use('/children', childRouter)
 app.use('/chatbot',chatbotRouter)
 app.use("/activities",activityRouter);
+app.use("/places",placeRouter);
+app.use("/favourites",favouriteRouter);
 // app.use('/question',questionRouter)
 // app.use('/stats',statRouter)
 
