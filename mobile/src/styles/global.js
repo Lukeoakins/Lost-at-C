@@ -4,7 +4,7 @@ import { StyleSheet } from "react-native";
 export const colors = {
     background: '#C1DDFF',
     header: '#242444',
-    surface: '#2a2a4a',
+    surface: '#DCF2FF',
     primary: '#4fc3f7',
     text: '#ffffff',
     textSecondary: '#a0a0b0',

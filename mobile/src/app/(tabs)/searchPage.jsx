@@ -13,9 +13,9 @@ export default function searchScreen() {
       <SearchForm />
       <Filtertags />
       <FilteredList />
-      {cards.map(event => (
+      {/* {cards.map(event => (
         <EventCards key={event.activity_id} event={event} />
-      ))}
+      ))} */}
     </ScrollView>
   );
 }

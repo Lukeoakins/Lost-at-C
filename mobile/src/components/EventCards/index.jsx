@@ -1,17 +1,20 @@
-import { View, Text, StyleSheet } from 'react-native'
+import { View, Text, StyleSheet, Image } from 'react-native'
 
 export default function EventCards({event}) {
  
   return (
     // <View style={[styles.card, { borderLeftColor: color }]}>
         <View style={styles.card}>
-          {/* <Image source={require(../../assets/)} style={styles.sideImage} /> */}
-          <Text style={styles.title}>{event.activity_name}</Text>
-          <Text>Age: {event.age_min} - {event.age_max}</Text>
-          <Text style={styles.goal}>
-              {Number(event.price) === 0 ? 'Free' : `Price: £${event.price}`}
-          </Text>
-          <Text style={styles.goal}>SEND Rating: {event.rating ?? 'No rating available'}</Text>
+          <View style={styles.sideText}>
+            <Text style={styles.title}>{event.activity_name}</Text>
+            <Text style={styles.text}>Age: {event.age_min} - {event.age_max}</Text>
+            <Text style={styles.text}>
+                {Number(event.price) === 0 ? 'Free' : `Price: £${event.price}`}
+            </Text>
+            <Text style={styles.text}>SEND Rating: {event.rating ?? 'No rating available'}</Text>
+          </View>
+          <Image source={require('../../../assets/Kids Drawing and Painting Weekend Class at Sunny Art Centre.png')} style={styles.sideImage} />
+
         </View>
     // </View>
     )
@@ -21,6 +24,8 @@ export default function EventCards({event}) {
 const styles = StyleSheet.create({
   card: {
     backgroundColor: '#D0FBFF',
+    flexDirection: 'row', 
+    alignItems: 'center',
     borderRadius: 12,
     padding: 16,
     width: '95%',
@@ -32,17 +37,20 @@ const styles = StyleSheet.create({
     marginRight: 10,
     borderRadius: 5,
   },
+  sideText: {
+    flex: 1
+  },
   label: {
     fontSize: 14,
     color: '#a0a0b0',
   },
   title: {
-    fontSize: 28,
+    fontSize: 20,
     fontWeight: 'bold',
     color: '#194988',
     marginTop: 4,
   },
-  goal: {
+  text: {
     fontSize: 14,
     color: '#194988',
     marginTop: 2,
