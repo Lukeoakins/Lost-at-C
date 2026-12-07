@@ -25,6 +25,7 @@ export default function searchScreen() {
     <View style={globalStyles.container}>
       <SearchForm />
       <Filtertags />
+      <FilteredList />
     </View>
   );
 }
