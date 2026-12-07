@@ -21,6 +21,7 @@ const resetSQL = fs.readFileSync(__dirname + '/reset.sql').toString()
         console.log('Test DB reset successfully')
     } catch(err) {
          console.log('Could not reset the Test DB', err)
+         throw err;
 
      }
  }
