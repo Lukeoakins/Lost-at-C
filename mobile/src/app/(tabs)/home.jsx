@@ -1,44 +1,86 @@
-import { StyleSheet, Text, View } from "react-native";
+import { useEffect, useState } from "react";
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 import MapView, { Marker } from "react-native-maps";
 
-const places = [
-  {
-    id: "paddington",
-    title: "Paddington Library",
-    description: "Story and Colour Sessions",
-    coordinate: { latitude: 51.5154, longitude: -0.1755 },
-  },
-  {
-    id: "pimlico",
-    title: "Pimlico Library",
-    description: "Sensory Stay and Play",
-    coordinate: { latitude: 51.4892, longitude: -0.1337 },
-  },
-];
+const PLACES_URL = "https://lost-at-c.onrender.com/places";
 
 export default function Home() {
+  const [places, setPlaces] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    async function loadPlaces() {
+      try {
+        const response = await fetch(PLACES_URL);
+
+        if (!response.ok) {
+          throw new Error(`Request failed with status ${response.status}`);
+        }
+
+        const data = await response.json();
+        setPlaces(data.places ?? []);
+      } catch (err) {
+        console.error("Could not load places:", err);
+        setError("Could not load places. Check the API connection.");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadPlaces();
+  }, []);
+
+  const placesWithCoordinates = places.filter(
+    (place) =>
+      place.latitude != null &&
+      place.longitude != null &&
+      Number.isFinite(Number(place.latitude)) &&
+      Number.isFinite(Number(place.longitude))
+  );
+
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Explore nearby activities</Text>
+      <Text style={styles.title}>Places</Text>
 
       <MapView
         style={styles.map}
         initialRegion={{
-          latitude: 51.505,
+          latitude: 51.515,
           longitude: -0.15,
-          latitudeDelta: 0.08,
-          longitudeDelta: 0.08,
+          latitudeDelta: 0.09,
+          longitudeDelta: 0.09,
         }}
       >
-        {places.map((place) => (
+        {placesWithCoordinates.map((place) => (
           <Marker
-            key={place.id}
-            coordinate={place.coordinate}
-            title={place.title}
-            description={place.description}
+            key={place.place_id}
+            coordinate={{
+              latitude: Number(place.latitude),
+              longitude: Number(place.longitude),
+            }}
+            title={place.name}
+            description={place.address}
           />
         ))}
       </MapView>
+
+      {loading && (
+        <View style={styles.message}>
+          <ActivityIndicator />
+          <Text>Loading places…</Text>
+        </View>
+      )}
+
+      {!loading && error !== "" && (
+        <Text style={styles.message}>{error}</Text>
+      )}
+
+      {!loading && !error && placesWithCoordinates.length === 0 && (
+        <Text style={styles.message}>
+          No places with coordinates were returned.
+        </Text>
+      )}
     </View>
   );
 }
@@ -55,5 +97,9 @@ const styles = StyleSheet.create({
   },
   map: {
     flex: 1,
+  },
+  message: {
+    padding: 12,
+    textAlign: "center",
   },
 });
