@@ -341,5 +341,10 @@ FROM (
 ) AS v(name, q, s, a, t, c, g)
 JOIN activities a ON a.name = v.name;
 
-
+INSERT INTO favourites (user_id, activity_id)
+VALUES
+    (1, 2),
+    (1, 3),
+    (1, 4);
+    
 COMMIT;
