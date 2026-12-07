@@ -5,20 +5,21 @@ import SaveBtn from '../SaveBtn';
 export default function EventCards({event, saveEvent}) {
  
   return (
-    <Link href='/EventPage'>
-        <View style={styles.card}>
-          <View style={styles.sideText}>
-            <Text style={styles.title}>{event.activity_name}</Text>
-            <SaveBtn saveEvent={saveEvent} />
-            <Text style={styles.text}>Age: {event.age_min} - {event.age_max}</Text>
-            <Text style={styles.text}>
-                {Number(event.price) === 0 ? 'Free' : `Price: £${event.price}`}
-            </Text>
-            <Text style={styles.text}>SEND Rating: {event.rating ?? 'No rating available'}</Text>
-          </View>
-          <Image source={require('../../../assets/Kids Drawing and Painting Weekend Class at Sunny Art Centre.png')} style={styles.sideImage} />
-
+    <Link href={{pathname:'/EventPage',
+                  params: {activity_id: event.activity_id}
+                }}>
+      <View style={styles.card}>
+        <View style={styles.sideText}>
+          <Text style={styles.title}>{event.activity_name}</Text>
+          <SaveBtn saveEvent={saveEvent} />
+          <Text style={styles.text}>Age: {event.age_min} - {event.age_max}</Text>
+          <Text style={styles.text}>
+            {Number(event.price) === 0 ? 'Free' : `Price: £${event.price}`}
+          </Text>
+          <Text style={styles.text}>SEND Rating: {event.rating ?? 'No rating available'}</Text>
         </View>
+        <Image source={require('../../../assets/Kids Drawing and Painting Weekend Class at Sunny Art Centre.png')} style={styles.sideImage} />
+      </View>
     </Link>
     )
 }
