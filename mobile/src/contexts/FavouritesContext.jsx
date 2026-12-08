@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 
 const FavouritesContext = createContext(null);
-const API_URL = 'http://192.168.0.66:3000';
+const API_URL = 'https://lost-at-c.onrender.com';
 
 export function FavouritesProvider({ children }) {
   const userId = 1; // Test ID for now
