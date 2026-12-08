@@ -24,16 +24,32 @@ export default function FilteredList() {
             Sensory Environment
           </Text>
         </Link>
-        <Link href='/physAccessPage'>
+        <Link href='/physAccessPage' style={styles.container}>
+          <Image
+            source={require('../../../assets/step-free.png')}
+            style={styles.sideImage}
+          />
           Physical Accessibility
         </Link>
-        <Link href='/stfTrain&AwarePage'>
+        <Link href='/stfTrain&AwarePage' style={styles.container}>
+          <Image
+            source={require('../../../assets/trained-staff.png')}
+            style={styles.sideImage}
+          />
           Staff Training & SEND Awareness
         </Link>
-        <Link href='/communicate&learnSuppPage'>
+        <Link href='/communicate&learnSuppPage' style={styles.container}>
+          <Image
+            source={require('../../../assets/communication.png')}
+            style={styles.sideImage}
+          />
           Communication & Learning Support
         </Link>
-        <Link href='/groupSet&SupPage'>
+        <Link href='/groupSet&SupPage' style={styles.container}>
+          <Image
+            source={require('../../../assets/small-group.png')}
+            style={styles.sideImage}
+          />
           Group Setting & Supervision
         </Link>
     </View>
