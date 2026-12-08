@@ -1,38 +1,35 @@
 import { globalStyles } from '@/styles/global';
-import { Text, ScrollView, FlatList} from 'react-native';
-import { useState } from 'react';
-
+import { ScrollView, Text, View } from 'react-native';
+import { EventCards } from '@/components';
+import { useCard } from '../../contexts/CardsContexts';
+import { useFavourites } from '../../contexts/FavouritesContext';
 
 export default function SavedScreen() {
-  const [savedEvents, setSavedEvents] = useState([])
+  const { cards } = useCard();
+  const { favouriteIds = [], loading } = useFavourites();
 
-  const handleSave = (event) => {
-    //This checks if the event has been saved previously, if its in the prviuosly saved event list
-    setSavedEvents((prevEvents) => {
-      const isSaved = prevEvents.some(
-        saved => saved.activity_id === event.activity_id
-      )
+  const savedActivities = cards.filter(activity =>
+    favouriteIds.includes(Number(activity.activity_id))
+  );
 
-      //if it is then the the button removes it 
-      if (isSaved) {
-        return prevEvents.filter(
-          saved => saved.activity_id !== event.activity_id
-        )
-      }
-      //if it is not then the event is added 
-      return [...prevEvents, event]
-    })
-  }
   return (
     <ScrollView style={globalStyles.container}>
       <Text style={globalStyles.title}>Saved</Text>
-      <FlatList 
-        data={savedEvents}
-        keyExtractor={(event) => event.activity_id.toString() }
-        renderItem={({ event }) => (
-          <Text>{event.activity_name}</Text>
-        )}
-      />
+
+      {loading ? (
+        <Text>Loading saved activities...</Text>
+      ) : savedActivities.length === 0 ? (
+        <Text>You haven’t saved any activities yet.</Text>
+      ) : (
+        <View>
+          {savedActivities.map(activity => (
+            <EventCards
+              key={activity.activity_id}
+              event={activity}
+            />
+          ))}
+        </View>
+      )}
     </ScrollView>
   );
 }

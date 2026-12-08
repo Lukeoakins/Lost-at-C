@@ -1,15 +1,10 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import { useAuth } from './AuthContexts';
 
 const FavouritesContext = createContext(null);
-const API_URL = 'http://192.168.0.66:3000'
-
+const API_URL = 'http://192.168.0.66:3000';
 
 export function FavouritesProvider({ children }) {
-  const { user } = useAuth();
-
-  // Keep using 1 while testing. Later, use the correct ID field from user.
-  const userId = 1; 
+  const userId = 1; // Test ID for now
 
   const [favouriteIds, setFavouriteIds] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -22,13 +17,14 @@ export function FavouritesProvider({ children }) {
 
       try {
         const response = await fetch(`${API_URL}/favourites/${userId}`);
+
         if (!response.ok) {
           throw new Error(`Could not load favourites (${response.status})`);
         }
 
         const data = await response.json();
-        const ids = (data.favourites ?? []).map(
-          favourite => Number(favourite.activity_id)
+        const ids = (data.favourites ?? []).map(item =>
+          Number(item.activity_id)
         );
 
         if (!cancelled) setFavouriteIds(ids);
@@ -58,7 +54,9 @@ export function FavouritesProvider({ children }) {
 
     if (!response.ok) {
       const details = await response.text();
-      throw new Error(`Could not update favourite (${response.status}): ${details}`);
+      throw new Error(
+        `Could not update favourite (${response.status}): ${details}`
+      );
     }
 
     setFavouriteIds(current =>
@@ -79,8 +77,10 @@ export function FavouritesProvider({ children }) {
 
 export function useFavourites() {
   const context = useContext(FavouritesContext);
+
   if (!context) {
     throw new Error('useFavourites must be used inside FavouritesProvider');
   }
+
   return context;
 }
