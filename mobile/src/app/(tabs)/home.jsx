@@ -2,12 +2,17 @@ import { useEffect, useState } from "react";
 import { ActivityIndicator, Image, StyleSheet, Text, View } from "react-native";
 import MapView, { Marker } from "react-native-maps";
 
+import { Pressable, ScrollView } from "react-native";
+import { useRouter } from "expo-router";
+import { useCard } from "../../contexts/CardsContexts";
+
 const markerImages = {
   arts_centre: require("../../../assets/markers/art_centre.png"),
   library: require("../../../assets/markers/library.png"),
   museum: require("../../../assets/markers/museum.png"),
   park: require("../../../assets/markers/park.png"),
   zoo: require("../../../assets/markers/zoo.png"),
+  playground: require("../../../assets/markers/playground.png")
 };
 
 const PLACES_URL = "https://lost-at-c.onrender.com/places";
@@ -16,6 +21,10 @@ export default function Home() {
   const [places, setPlaces] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
+const { cards } = useCard();
+const router = useRouter();
+const [selectedPlace, setSelectedPlace] = useState(null);
 
   useEffect(() => {
     async function loadPlaces() {
@@ -47,6 +56,19 @@ export default function Home() {
       Number.isFinite(Number(place.longitude))
   );
 
+  const selectedActivities = selectedPlace
+    ? [
+        ...new Map(
+          cards
+            .filter(
+              (activity) =>
+                String(activity.place_id) === String(selectedPlace.place_id)
+            )
+            .map((activity) => [String(activity.activity_id), activity])
+        ).values(),
+      ]
+    : [];
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Places</Text>
@@ -59,25 +81,83 @@ export default function Home() {
           latitudeDelta: 0.09,
           longitudeDelta: 0.09,
         }}
+        onPress={() => setSelectedPlace(null)}
       >
-        {placesWithCoordinates.map((place) => (
-<Marker
-  key={place.place_id}
-  coordinate={{
-    latitude: Number(place.latitude),
-    longitude: Number(place.longitude),
-  }}
-  title={place.name}
-  description={place.address}
->
-  <Image
-    source={markerImages[place.place_type]}
-    style={{ width: 40, height: 56 }}
-    resizeMode="contain"
-  />
-</Marker>
-        ))}
+        {placesWithCoordinates.map((place) => {
+          const imageSource = markerImages[place.place_type];
+
+          return (
+            <Marker
+              key={place.place_id}
+              coordinate={{
+                latitude: Number(place.latitude),
+                longitude: Number(place.longitude),
+              }}
+              onPress={() => setSelectedPlace(place)}
+              stopPropagation
+            >
+              {imageSource ? (
+                <Image
+                  source={imageSource}
+                  style={styles.markerImage}
+                  resizeMode="contain"
+                />
+              ) : null}
+            </Marker>
+          );
+        })}
       </MapView>
+
+{selectedPlace && (
+  <View style={styles.placeCard}>
+    <Pressable
+      accessibilityRole="button"
+      onPress={() => setSelectedPlace(null)}
+      style={styles.closeButton}
+    >
+      <Text style={styles.closeButtonText}>Close ✕</Text>
+    </Pressable>
+
+    <Text style={styles.placeTitle}>{selectedPlace.name}</Text>
+
+    <Text style={styles.activityCount}>
+      {cards.length === 0
+        ? "Loading activities…"
+        : `${selectedActivities.length} ${
+            selectedActivities.length === 1 ? "activity" : "activities"
+          } available`}
+    </Text>
+
+    <ScrollView style={styles.activityList}>
+      {cards.length === 0 ? (
+        <Text>Activities are loading.</Text>
+      ) : selectedActivities.length === 0 ? (
+        <Text>No activities listed for this place.</Text>
+      ) : (
+        selectedActivities.map((activity) => (
+          <Pressable
+            key={activity.activity_id}
+            accessibilityRole="button"
+            onPress={() =>
+              router.push({
+                pathname: "/EventPage",
+                params: {
+                  activity_id: String(activity.activity_id),
+                },
+              })
+            }
+            style={styles.activityLink}
+          >
+            <Text style={styles.activityLinkText}>
+              {activity.activity_name}
+            </Text>
+          </Pressable>
+        ))
+      )}
+    </ScrollView>
+  </View>
+)}
+
 
       {loading && (
         <View style={styles.message}>
@@ -116,4 +196,52 @@ const styles = StyleSheet.create({
     padding: 12,
     textAlign: "center",
   },
+
+markerImage: {
+  width: 40,
+  height: 56,
+},
+placeCard: {
+  position: "absolute",
+  left: 16,
+  right: 16,
+  bottom: 20,
+  maxHeight: 260,
+  padding: 16,
+  borderRadius: 14,
+  backgroundColor: "white",
+  elevation: 6,
+  zIndex: 1,
+  shadowColor: "#000",
+  shadowOffset: { width: 0, height: 3 },
+  shadowOpacity: 0.2,
+  shadowRadius: 6,
+},
+closeButton: {
+  alignSelf: "flex-end",
+  padding: 6,
+},
+closeButtonText: {
+  color: "#194988",
+},
+placeTitle: {
+  fontSize: 20,
+  fontWeight: "bold",
+  color: "#194988",
+},
+activityCount: {
+  marginTop: 4,
+  marginBottom: 8,
+  color: "#194988",
+},
+activityList: {
+  maxHeight: 150,
+},
+activityLink: {
+  paddingVertical: 10,
+},
+activityLinkText: {
+  color: "#194988",
+  textDecorationLine: "underline",
+},
 });
