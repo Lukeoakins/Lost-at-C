@@ -1,23 +1,35 @@
-import React, { useState } from 'react'
-import { Pressable, Text } from 'react-native'
-import { Ionicons } from "@react-native-vector-icons/ionicons";
+import { useState } from 'react';
+import { Pressable } from 'react-native';
+import { Ionicons } from '@react-native-vector-icons/ionicons';
+import { useFavourites } from '../../contexts/FavouritesContext';
 
-export default function SaveBtn() {
+export default function SaveBtn({ activityId }) {
+  const { favouriteIds, loading, toggleFavourite } = useFavourites();
+  const [isSaving, setIsSaving] = useState(false);
 
-    const [saveEvent, setSaveEvent] = useState(false)
+  const isSaved = favouriteIds.includes(Number(activityId));
 
-    //handling the save and not save button 
-    const handleSave = () => {
-        setSaveEvent(saveEvent => !saveEvent)
+  async function handlePress() {
+    if (loading || isSaving) return;
+
+    setIsSaving(true);
+    try {
+      await toggleFavourite(activityId);
+    } catch (error) {
+      console.error('Could not update favourite:', error);
+    } finally {
+      setIsSaving(false);
     }
+  }
 
   return (
-    <Pressable 
-      onPress={handleSave}
+    <Pressable
+      onPress={handlePress}
+      disabled={loading || isSaving}
+      accessibilityRole="button"
+      accessibilityLabel={isSaved ? 'Remove from favourites' : 'Add to favourites'}
     >
-        <Ionicons
-          name={saveEvent ? 'heart' : 'heart-outline'}
-        />
+      <Ionicons name={isSaved ? 'heart' : 'heart-outline'} />
     </Pressable>
-  )
+  );
 }
