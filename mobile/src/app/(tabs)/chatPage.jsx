@@ -67,11 +67,7 @@ export default function ChatScreen() {
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       <ScrollView contentContainerStyle={globalStyles.content}>
-        <View style={styles.header}>
-          <Text style={styles.logo}>WonderTrail</Text>
-          <Ionicons name="person-outline" size={40} color={colors.text} />
-        </View>
-
+        
         <Text style={[globalStyles.title, styles.heading]}>
           Ask TrailGuide for help!
         </Text>
