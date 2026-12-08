@@ -13,5 +13,5 @@ export default function Index() {
     );
   }
 
-  return <Redirect href={user ? "/Home" : "/Login"} />;
+  return <Redirect href={user ? "/home" : "/Login"} />;
 }
