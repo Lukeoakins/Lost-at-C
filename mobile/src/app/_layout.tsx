@@ -3,7 +3,6 @@ import { Stack } from "expo-router";
 import { AuthProvider } from "../contexts/AuthContexts";
 import { CardProvider } from '../contexts/CardsContexts'
 import Header from "../components/header/index";
-import { colors } from "@/constants/appTheme";
 
 export default function RootLayout() {
   return (
