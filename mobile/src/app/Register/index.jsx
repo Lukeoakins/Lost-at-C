@@ -34,10 +34,10 @@ export default function Register(){
             <View>
                 <View className='inputForms'>
                     <View className='usernameForm'>
-                    <TextInput value={username} placeholder='Username' onChangeText={setUsername} placeholderTextColor="#666" style={[globalStyles.input,{marginTop: 300}]} />
+                    <TextInput value={username} placeholder='Username' onChangeText={setUsername} style={globalStyles.input} />
                     </View>
                     <View className='passwordForm'>
-                    <TextInput value={password} placeholder='Password' onChangeText={setPassword}  placeholderTextColor="#666" style={[globalStyles.input,{marginTop: 50}]} secureTextEntry/>
+                    <TextInput value={password} placeholder='Password' onChangeText={setPassword}  style={globalStyles.input} secureTextEntry/>
                     </View>
                 
                     {/* <label className='dateForm'>
