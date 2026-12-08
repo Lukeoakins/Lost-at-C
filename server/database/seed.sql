@@ -285,6 +285,8 @@ JOIN activities a ON a.name = s.name;
 
 -- 5. LISTINGS FOR PLACES
 -- Order: quiet, low_sensory, step_free, trained_staff, communication, small_group
+-- Demo rows below for the remaining venues mirror their sample activity flags.
+-- They are test values, not verified venue accessibility information.
 INSERT INTO listings (
     place_id,
     has_quiet_environment,
@@ -308,7 +310,12 @@ FROM (
         ('Natural History Museum', false, false, true, true, true, false),
         ('Battersea Park Children''s Zoo', false, false, true, false, true, true),
         ('Science Museum', false, false, true, true, true, true),
-        ('Lady Allen Adventure Playground', true, true, true, true, true, true)
+        ('Lady Allen Adventure Playground', true, true, true, true, true, true),
+        ('Regent''s Park', false, false, true, false, false, false),
+        ('Sunny Art Centre', false, true, true, false, true, true),
+        ('Pimlico Library', true, true, true, true, true, true),
+        ('Mayfair Library', true, true, true, true, true, true),
+        ('Paddington Children''s Library', true, true, true, true, true, true)
 ) AS v(name, q, s, a, t, c, g)
 JOIN places p ON p.name = v.name;
 

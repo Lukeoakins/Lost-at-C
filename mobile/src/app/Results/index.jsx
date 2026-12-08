@@ -17,7 +17,7 @@ export default function ResultsScreen() {
 
   useEffect(() => {
     async function searchActivity() {
-        const response = await fetch(`https://lost-at-c.onrender.com/activities/`)
+        const response = await fetch(`${process.env.EXPO_PUBLIC_API_URL}/activities/`)
         const data = await response.json()
         setActivities(data.activities)
     }

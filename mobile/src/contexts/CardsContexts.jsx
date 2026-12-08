@@ -11,7 +11,7 @@ export function CardProvider ({ children }) {
         // console.log('CardProvider mounted - fetching data');
         async function fetchInfo() {
             try{
-                const response = await fetch('https://lost-at-c.onrender.com/activities')
+                const response = await fetch(`${process.env.EXPO_PUBLIC_API_URL}/activities`)
                 const cardInfoData = await response.json()
                 // console.log(
                 //     'API activity IDs:',

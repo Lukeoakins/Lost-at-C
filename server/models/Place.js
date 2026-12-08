@@ -6,9 +6,13 @@ class Place {
     static async getAllPlaces() {
 
         const response = await db.query(`
-            SELECT *
-            From places
-
+    SELECT
+        p.*,
+        TO_JSONB(pl) AS place_listing
+    FROM places AS p
+    LEFT JOIN listings AS pl
+        ON pl.place_id = p.place_id
+    ORDER BY p.name;
         `);
 
         return response.rows;
