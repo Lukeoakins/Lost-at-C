@@ -1,46 +1,30 @@
-import { Button, Text, TextInput, View, StyleSheet } from 'react-native'
-import React, { useState } from 'react'
-import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context'
+import { View, TextInput, StyleSheet, Button} from "react-native";
 
-export default function SearchForm({handleSearch}) {
-    const [inputValue, setInputValue] = useState("")
-        function handleInput(e) {
-        const newInput= e.target.value
-        setInputValue(newInput)
-    }
-
-    function handleSubmit(e) {
-        e.preventDefault()
-        handleSearch(inputValue)
-        setInputValue('')
-    }
+export default function SearchForm ({ searchString, setSearchString, handleSearch}) {
 
     return (
-        <SafeAreaProvider>
-            <SafeAreaView>
-                <TextInput
-                    style={styles.input}
-                    onChange={handleInput} 
-                    value={inputValue}  
-                    placeholder='Search for activities'
-                />
-                <Button 
-                    title='Submit'
-                    onPress={handleSubmit}
-                />
+        <View>
+            <TextInput
+                style={styles.input}
+                onChangeText={setSearchString}
+                value={searchString}
+                placeholder="Search for activities"
+            />
+            <Button
+                title="Submit"
+                onPress={handleSearch}
+            />
+        </View>
 
-            </SafeAreaView>
-        </SafeAreaProvider>
     )
-  
 }
 
+
 const styles = StyleSheet.create({
-  input: {
-    height: 40,
-    margin: 12,
-    borderWidth: 1,
-    padding: 10,
-  },
-  
-});
+    input: {
+        height: 40,
+        margin: 12,
+        borderWidth: 1,
+        padding: 10,
+    },
+})

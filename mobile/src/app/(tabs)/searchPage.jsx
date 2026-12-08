@@ -1,21 +1,37 @@
 import { globalStyles } from '@/styles/global';
-import { ScrollView, Text, View } from 'react-native';
-import { useCard } from '../../contexts/CardsContexts';
-import { Filtertags, SearchForm, FilteredList, EventCards } from '@/components';
+import { ScrollView } from 'react-native';
+import { useState } from 'react';
+import { Filtertags, SearchForm, CategorisedList } from '@/components';
+import { router } from 'expo-router';
 
 export default function searchScreen() {
-  const { cards } = useCard()
+  // const [activities, setActivities] = useState([])
+  const [ searchString, setSearchString ] = useState('')
+  const [filters, setFilters] = useState({
+    smallGroup: false,
+    trainedStaff: false,
+    stepFree: false,
+    quietEnv: false,
+    communicationSupport: false,
+    lowSensory: false
+  })
 
-  //This will go in the result page alogside the <EventView cards={cards}/>
+  //This handleSearch is able to pass through the users input and the selected filter tag
+  function handleSearch() {
+    router.push({
+      pathname: '/Results',
+      params: {
+        searchString: searchString,
+        filters: JSON.stringify(filters)
+      }
+    })
+  }
   
   return (
     <ScrollView style={globalStyles.container}>
-      <SearchForm />
-      <Filtertags />
-      <FilteredList />
-      {/* {cards.map(event => (
-        <EventCards key={event.activity_id} event={event} />
-      ))} */}
+      <SearchForm searchString={searchString} setSearchString={setSearchString} handleSearch={handleSearch}/>
+      <Filtertags filters={filters} setFilters={setFilters}/>
+      <CategorisedList />
     </ScrollView>
   );
 }
