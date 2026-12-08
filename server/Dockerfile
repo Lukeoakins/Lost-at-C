@@ -1,8 +1,15 @@
+
 FROM node:22-slim
+
 WORKDIR /app/server
-COPY server/package*.json ./
+
+COPY package*.json ./
 RUN npm ci
-COPY server/ .
---COPY client/ ../client/
-ENV PORT=3000
+
+COPY . .
+
+ENV NODE_ENV=production
+
+EXPOSE 3000
+
 CMD ["node", "index.js"]

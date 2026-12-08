@@ -9,7 +9,7 @@ export function AuthProvider({children}){
 
     useEffect(() => {
     async function checkToken() {
-    const token = await SecureStore.getItem("token");
+    const token = await SecureStore.getItemAsync("token");
     if (!token) {
     setLoading(false);
     return;
@@ -42,8 +42,8 @@ checkToken();
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || "Login failed");
         setUser(data.user)
-        await SecureStore.setItem("token", data.token)
-        await SecureStore.setItem("user", JSON.stringify(data.user))
+        await SecureStore.setItemAsync("token", data.token)
+        await SecureStore.setItemAsync("user", JSON.stringify(data.user))
     }
     async function register(username, password, dob) {
     const response = await fetch(`${API}/users/register`, {
