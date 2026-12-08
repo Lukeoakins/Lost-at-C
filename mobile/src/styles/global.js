@@ -28,13 +28,13 @@ export const globalStyles = StyleSheet.create({
     paddingBottom: 32,
   },
   title: {
-    fontSize: 28,
-    fontWeight: "700",
-    color: colors.primary,
-  },
+  fontSize: 28,
+  fontFamily: 'Nunito_700Bold',
+  color: colors.primary,
+},
   subtitle: {
     fontSize: 24,
-    fontWeight: "600",
+    fontFamily: "Nunito_700Bold",
     color: colors.primary,
   },
   sectionTitle: {
@@ -69,11 +69,13 @@ export const globalStyles = StyleSheet.create({
   },
   cardTitle: {
     fontSize: 18,
+    fontFamily: "Nunito_700Bold",
     color: colors.text,
     marginBottom: 4,
   },
   cardText: {
     fontSize: 15,
+    fontFamily: "Nunito_600SemiBold",
     color: colors.text,
   },
 });

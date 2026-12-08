@@ -15,7 +15,7 @@ import { globalStyles, colors } from "@/styles/global";
 import { askChatbot } from "@/services/chatbot";
 import EventCards from "@/components/EventCards";
 import { setSelectedActivity } from "@/lib/selectedActivity";
-import AppHeader from '@/components/AppHeader'
+import AppHeader from "@/components/AppHeader";
 
 // Adapts a database row to the shape EventCards expects
 const toCardEvent = (a) => ({
@@ -67,7 +67,6 @@ export default function ChatScreen() {
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       <ScrollView contentContainerStyle={globalStyles.content}>
-
         <Text style={[globalStyles.title, styles.heading]}>
           Ask TrailGuide for help!
         </Text>
@@ -75,6 +74,7 @@ export default function ChatScreen() {
         <View style={styles.inputRow}>
           <TextInput
             style={styles.input}
+            placeholderTextColor={colors.textSecondary}
             value={input}
             onChangeText={setInput}
             placeholder="Ask about activities..."
@@ -159,6 +159,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 10,
     fontSize: 16,
+    fontFamily: "Nunito_600SemiBold",
     color: colors.text,
   },
 });
