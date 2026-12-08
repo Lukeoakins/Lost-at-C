@@ -3,8 +3,12 @@ import { Stack } from "expo-router";
 import { AuthProvider } from "../contexts/AuthContexts";
 import { CardProvider } from '../contexts/CardsContexts'
 import Header from "../components/header/index";
+import { useFonts, LilitaOne_400Regular } from '@expo-google-fonts/lilita-one';
 
 export default function RootLayout() {
+  const [fontsLoaded] = useFonts({ LilitaOne_400Regular })
+
+if (!fontsLoaded) return null
   return (
       <AuthProvider>
         <CardProvider>
