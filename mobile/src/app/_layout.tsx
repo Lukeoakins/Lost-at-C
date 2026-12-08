@@ -16,14 +16,14 @@ export default function RootLayout() {
             <Stack.Screen
                 name="index"
                 options={{
-                  headerShown: false,
+                  headerShown: true,
                 }}
             />
 
             <Stack.Screen
                 name="(tabs)"
                 options={{
-                  headerShown: false,
+                  headerShown: true,
                 }}
             />
           </Stack>

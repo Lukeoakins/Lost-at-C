@@ -2,14 +2,16 @@
 import { StyleSheet } from "react-native";
 
 export const colors = {
-    Background: `#a0a0b0`
+    Background: `#a0a0b0`,
+    primary: `#f9f9e9`
 }
 
 export const globalStyles = StyleSheet.create({
     header: {
         backgroundColor: colors.primary,
-        paddingBottom: 12,
+        paddingBottom: 20,
         alignItems: "center",
+        paddingTop: 10
     },
     headerTitle: {
         fontSize: 28,
@@ -41,5 +43,15 @@ export const globalStyles = StyleSheet.create({
     paddingVertical: 14,
     paddingHorizontal: 16,
     fontSize: 18,
-    }
+    },
+    title: {
+        fontSize: 25,
+        fontFamily: `Nunito_700Bold`,
+        color: `#194988`,
+        },
+    text: {
+        fontSize: 15,
+        fontFamily: `Nunito_600SemiBold`,
+        color: `#194988`,
+    },
 });
