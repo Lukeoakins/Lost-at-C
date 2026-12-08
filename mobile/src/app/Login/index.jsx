@@ -25,9 +25,9 @@ export default function Login(){
         <View>
 
             <View>
-                <TextInput value={username} onChangeText={setUsername} placeholder='Username' style={globalStyles.input} />
-                <TextInput value={password} onChangeText={setPassword} placeholder='Password' style={globalStyles.input} />
-                <Pressable onPress={handleSubmit} style={{marginTop:30 }}><Text>log-in</Text></Pressable>
+                <TextInput value={username} onChangeText={setUsername} placeholder='Username' placeholderTextColor="#666" style={[globalStyles.input,{marginTop: 300}]} />
+                <TextInput value={password} onChangeText={setPassword} placeholder='Password' placeholderTextColor="#666" style={[globalStyles.input,{marginTop: 50}]} secureTextEntry />
+                <Pressable onPress={handleSubmit} style={({ pressed }) => [globalStyles.button,{ marginTop: 30, marginLeft:130},pressed && { opacity: 0.6 },]}><Text>log-in</Text></Pressable>
                 <Text style={{marginTop:30 }}> if you do not have an account <Link href='/Register'>Register here</Link></Text>
                 <Link href="/home">home here</Link>            
             </View>

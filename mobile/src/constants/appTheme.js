@@ -2,7 +2,8 @@
 import { StyleSheet } from "react-native";
 
 export const colors = {
-    Background: `#a0a0b0`
+    primary: "#FFAD14",
+    background: "#C1DDFF"
 }
 
 export const globalStyles = StyleSheet.create({
@@ -31,4 +32,15 @@ export const globalStyles = StyleSheet.create({
     paddingHorizontal: 16,
     fontSize: 18,
     },
+    button: {
+    width: "100%",
+    maxWidth: 100,
+    backgroundColor: "#fff",
+    borderWidth: 2,
+    borderColor: "#333",
+    borderRadius: 10,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    fontSize: 18,
+    }
 });
