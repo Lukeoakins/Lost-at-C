@@ -5,7 +5,8 @@ import { globalStyles } from "../../constants/appTheme";
 export default function Header() {
   return (
     <SafeAreaView edges={["top"]} style={globalStyles.header}>
-      <Text style={globalStyles.headerTitle}>SENDsearch</Text>
+      <Text style={globalStyles.headerTitle}>Wondertrail</Text>
+
     </SafeAreaView>
   );
 }
