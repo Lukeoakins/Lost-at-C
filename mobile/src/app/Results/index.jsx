@@ -1,12 +1,11 @@
-import { View, FlatList, Text } from 'react-native'
+import { View, FlatList, Text, StyleSheet } from 'react-native'
 import { EventCards, SearchForm, FilteredActivities } from '../../components'
 import { useLocalSearchParams } from 'expo-router'
-import { useState,  useEffect } from 'react'
-
+import { useState, useEffect } from 'react'
+import { globalStyles, colors } from '@/styles/global'
 
 export default function ResultsScreen() {
-  const { searchString, filters: filtersParam} = useLocalSearchParams();
-  // const [searchString, setSearchString] = useState('')
+  const { searchString, filters: filtersParam } = useLocalSearchParams();
   const [activities, setActivities] = useState([]);
 
   //the JSON.stringyfy allows the filter tag, a JSON object  to be passed as a string to the result page
@@ -25,33 +24,50 @@ export default function ResultsScreen() {
     searchActivity()
   }, [])
 
-  // function handleSearch(userInput){
-  //   setSearchString(userInput)
-  // }
-  //this turns the users inputs into lowercase then checks if the activity name includes the user input, it it does the activity is shown on the result page 
-    // const filteredActivities = activities.filter(activity =>
-    //     activity.activity_name
-    //         .toLowerCase()
-    //         .includes((searchString ?? '').toLowerCase())
-    // )
+  const filteredActivities = FilteredActivities(
+      activities,
+      searchString ?? '',
+      filters
+  );
 
-    const filteredActivities = FilteredActivities(
-        activities,
-        searchString ?? '',
-        filters
-    );
   return (
-    <View>
+    <View style={[globalStyles.container, styles.wrap]}>
+      {searchString ? (
+        <View style={styles.searchPill}>
+          <Text style={styles.searchText}>{searchString}</Text>
+        </View>
+      ) : null}
+
       <FlatList
         data={filteredActivities}
         keyExtractor={(item) => item.activity_id.toString()}
         renderItem={({ item }) => (
-        <EventCards event={item} />
-          )}
-        ListEmptyComponent={
-        <Text>No activities found.</Text>
-        }
+          <View style={styles.cardGap}>
+            <EventCards event={item} />
+          </View>
+        )}
+        ListEmptyComponent={<Text>No activities found.</Text>}
+        contentContainerStyle={{ paddingBottom: 40 }}
       />
     </View>
   )
 }
+
+const styles = StyleSheet.create({
+  wrap: {
+    flex: 1,
+    paddingHorizontal: 16,
+    backgroundColor: '#C1DDFF'
+  },
+  searchPill: {
+    backgroundColor: colors.white,
+    borderRadius: 16,
+    paddingHorizontal: 18,
+    paddingVertical: 12,
+    marginVertical: 20,
+  },
+  searchText: { fontSize: 20, color: colors.text, fontFamily: 'Nunito_700Bold' },
+  cardGap: { marginBottom: 20
+
+   },
+})
