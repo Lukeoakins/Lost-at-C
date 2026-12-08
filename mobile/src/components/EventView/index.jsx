@@ -11,7 +11,7 @@ export default function EventView({ activity_id, activity }) {
     if (id == null) return
     async function displayEvent() {
       try {
-        const response = await fetch(`https://lost-at-c.onrender.com/activities/${id}`)
+        const response = await fetch(`${process.env.EXPO_PUBLIC_API_URL}/activities/${id}`)
         const rawData = await response.json()
         setEvent({ ...activity, ...rawData.activity })
       } catch (err) {
