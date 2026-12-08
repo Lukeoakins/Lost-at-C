@@ -74,6 +74,7 @@ async function getUserId(req, res) {
         const { username } = req.params;
 
         const user = await User.getOneByUsername(username);
+        if (!user) return res.status(404).json({ error: "User not found" });
 
         res.status(200).json({
             user_id: user.id
