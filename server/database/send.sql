@@ -10,6 +10,7 @@ drop table if exists places                 cascade;
 drop table if exists businesses             cascade;
 drop table if exists child_preferences      cascade;
 drop table if exists favourites cascade;
+drop table if exists favorites cascade;
 drop table if exists user_preferences       cascade;
 drop table if exists children               cascade;
 drop table if exists users                  cascade;
