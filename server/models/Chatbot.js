@@ -194,7 +194,7 @@ static documents = [
         const client = await this.getClient();
 
         // Generate an answer using OpenAI
-        const response = await client.responses.create({
+              const response = await client.responses.create({
 
             model: "gpt-4.1-mini",
 
@@ -216,6 +216,13 @@ static documents = [
 
                 If the supplied information is insufficient to answer
                 the question, clearly explain this to the user.
+
+                Keep the answer to one or two sentences introducing the
+                recommended activities; the app shows the details as cards.
+
+                Respond with JSON only, in this exact shape:
+                {"answer": "<your written reply>", "activity_ids": [<activity_id values of the activities you recommend, or an empty array>]}
+                Use the activity_id values exactly as they appear in the database information.
             `,
 
             input: `
@@ -224,10 +231,27 @@ static documents = [
 
                 USER QUESTION:
                 ${question}
-            `
+
+                Respond in JSON.
+            `,
+
+            text: { format: { type: "json_object" } }
         });
 
-        return response.output_text;
+        let parsed;
+        try {
+            parsed = JSON.parse(response.output_text);
+        } catch {
+            return { answer: response.output_text, activities: [] };
+        }
+
+        const ids = new Set((parsed.activity_ids ?? []).map(String));
+
+        const recommended = activities.filter(
+            (activity) => ids.has(String(activity.activity_id))
+        );
+
+        return { answer: parsed.answer, activities: recommended };
     }
 }
 

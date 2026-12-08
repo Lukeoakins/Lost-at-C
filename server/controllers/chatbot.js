@@ -13,9 +13,9 @@ async function chat(req, res) {
             });
         }
 
-        const answer = await Chatbot.askQuestion(question);
+        const result = await Chatbot.askQuestion(question);
 
-        return res.status(200).json({ answer });
+        return res.status(200).json(result);
 
     } catch (error) {
 

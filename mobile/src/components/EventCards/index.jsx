@@ -1,9 +1,11 @@
 import { View, Text, StyleSheet, Image } from 'react-native'
 import { Link } from 'expo-router';
 import SaveBtn from '../SaveBtn';
+import { useAuth } from '../../contexts/AuthContexts';
 
 export default function EventCards({event, saveEvent}) {
- 
+ const { user } = useAuth();
+ const userId = 1
   return (
     <Link href={{pathname:'/EventPage',
                   params: {activity_id: event.activity_id}
@@ -11,7 +13,9 @@ export default function EventCards({event, saveEvent}) {
       <View style={styles.card}>
         <View style={styles.sideText}>
           <Text style={styles.title}>{event.activity_name}</Text>
-          <SaveBtn saveEvent={saveEvent} />
+          <SaveBtn
+            activityId={event.activity_id}
+          />
           <Text style={styles.text}>Age: {event.age_min} - {event.age_max}</Text>
           <Text style={styles.text}>
             {Number(event.price) === 0 ? 'Free' : `Price: £${event.price}`}
