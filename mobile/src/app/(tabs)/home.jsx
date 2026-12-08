@@ -1,6 +1,14 @@
 import { useEffect, useState } from "react";
-import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Image, StyleSheet, Text, View } from "react-native";
 import MapView, { Marker } from "react-native-maps";
+
+const markerImages = {
+  arts_centre: require("../../../assets/markers/art_centre.png"),
+  library: require("../../../assets/markers/library.png"),
+  museum: require("../../../assets/markers/museum.png"),
+  park: require("../../../assets/markers/park.png"),
+  zoo: require("../../../assets/markers/zoo.png"),
+};
 
 const PLACES_URL = "https://lost-at-c.onrender.com/places";
 
@@ -53,15 +61,21 @@ export default function Home() {
         }}
       >
         {placesWithCoordinates.map((place) => (
-          <Marker
-            key={place.place_id}
-            coordinate={{
-              latitude: Number(place.latitude),
-              longitude: Number(place.longitude),
-            }}
-            title={place.name}
-            description={place.address}
-          />
+<Marker
+  key={place.place_id}
+  coordinate={{
+    latitude: Number(place.latitude),
+    longitude: Number(place.longitude),
+  }}
+  title={place.name}
+  description={place.address}
+>
+  <Image
+    source={markerImages[place.place_type]}
+    style={{ width: 40, height: 56 }}
+    resizeMode="contain"
+  />
+</Marker>
         ))}
       </MapView>
 
