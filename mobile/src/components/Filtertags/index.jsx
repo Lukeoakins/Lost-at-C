@@ -1,48 +1,37 @@
-import React, { useState, useEffect } from 'react';
-import { Text, View, FlatList, TouchableOpacity } from 'react-native';
+import { useState, useEffect } from 'react'
+import { Text, View, FlatList, Pressable } from 'react-native'
 
+const preferenceOptions = [
+  { id: 1, key: 'quietEnv', tag: 'Quiet Environment' },
+  { id: 2, key: 'lowSensory', tag: 'Low Sensory Environment' },
+  { id: 3, key: 'stepFree', tag: 'Step-Free Access' },
+  { id: 4, key: 'trainedStaff', tag: 'Trained Staff' },
+  { id: 5, key: 'communicationSupport', tag: 'Communication Support' },
+  { id: 6, key: 'smallGroup', tag: 'Small Group' }
+]
 
-export default function Filtertags() {
-
-  const [preferences, setPreferences] = useState([])
-  const fetchPreference = async () => {
-    const response = await fetch('https://lost-at-c.onrender.com/users/preferences')
-    const preferenceData = await response.json()
-    setPreferences(preferenceData.results)
-    //  setPreferences(
-    //     preferenceData.results.map((item) => ({
-    //       ...item,
-    //       checked: false,
-    //     }))
-    //   )
-  }
-
-  useEffect(() => {
-    fetchPreference()
-  }, [])
+export default function Filtertags({ filters, setFilters }) {
 
   const togglePreferences = (key) => {
-    setPreferences(previousData =>
-      previousData.map(item => ({
-        ...item,
-        [key]: !item[key]
-      }))
-    );
-  };
+    setFilters(previousFilters => ({
+      ...previousFilters,
+      [key]: !previousFilters[key]
+    }))
+  }
 
   return (
     <View>
       <FlatList
-        data={preferences}
-        keyExtractor={(item) => item.toString()}
+        data={preferenceOptions}
+        keyExtractor={(item) => item.id.toString()}
         renderItem={({ item }) => (
-          <TouchableOpacity onPress={() => togglePreferences(item)}>
+          <Pressable onPress={() => togglePreferences(item.key)}>
             <Text>
-              {item.checked ? '-' : '+'} {item}
+              {filters[item.key] ? '✓' : '+'} {item.tag}
             </Text>
-          </TouchableOpacity>
+          </Pressable>
         )}
       />
     </View>
-  );
+  )
 }

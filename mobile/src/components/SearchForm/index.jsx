@@ -1,46 +1,44 @@
-import { Button, Text, TextInput, View, StyleSheet } from 'react-native'
-import React, { useState } from 'react'
-import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context'
+import { View, TextInput, StyleSheet, Button} from "react-native";
+import { useState } from "react";
+import { useRouter } from "expo-router";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
-export default function SearchForm({handleSearch}) {
+export default function SearchForm ({ handleSearch}) {
     const [inputValue, setInputValue] = useState("")
-        function handleInput(e) {
-        const newInput= e.target.value
-        setInputValue(newInput)
-    }
+    const router = useRouter()
 
-    function handleSubmit(e) {
-        e.preventDefault()
-        handleSearch(inputValue)
-        setInputValue('')
+    function handleSubmit() {
+        router.push({
+            pathname: "/Results",
+            params: { searchString: inputValue }
+        });
+
+        setInputValue("");
     }
 
     return (
-        <SafeAreaProvider>
-            <SafeAreaView>
-                <TextInput
-                    style={styles.input}
-                    onChange={handleInput} 
-                    value={inputValue}  
-                    placeholder='Search for activities'
-                />
-                <Button 
-                    title='Submit'
-                    onPress={handleSubmit}
-                />
+        <View>
+            <TextInput
+                style={styles.input}
+                onChangeText={setInputValue}
+                value={inputValue}
+                placeholder="Search for activities"
+            />
+            <Button
+                title="Submit"
+                onPress={handleSubmit}
+            />
+        </View>
 
-            </SafeAreaView>
-        </SafeAreaProvider>
     )
-  
 }
 
+
 const styles = StyleSheet.create({
-  input: {
-    height: 40,
-    margin: 12,
-    borderWidth: 1,
-    padding: 10,
-  },
-  
-});
+    input: {
+        height: 40,
+        margin: 12,
+        borderWidth: 1,
+        padding: 10,
+    },
+})
