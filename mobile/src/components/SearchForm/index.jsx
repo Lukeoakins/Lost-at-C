@@ -1,32 +1,18 @@
 import { View, TextInput, StyleSheet, Button} from "react-native";
-import { useState } from "react";
-import { useRouter } from "expo-router";
-import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
-export default function SearchForm ({ handleSearch}) {
-    const [inputValue, setInputValue] = useState("")
-    const router = useRouter()
-
-    function handleSubmit() {
-        router.push({
-            pathname: "/Results",
-            params: { searchString: inputValue }
-        });
-
-        setInputValue("");
-    }
+export default function SearchForm ({ searchString, setSearchString, handleSearch}) {
 
     return (
         <View>
             <TextInput
                 style={styles.input}
-                onChangeText={setInputValue}
-                value={inputValue}
+                onChangeText={setSearchString}
+                value={searchString}
                 placeholder="Search for activities"
             />
             <Button
                 title="Submit"
-                onPress={handleSubmit}
+                onPress={handleSearch}
             />
         </View>
 
