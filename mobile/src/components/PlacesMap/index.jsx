@@ -7,6 +7,8 @@ import {
   View,
 } from "react-native";
 import MapView, { Marker } from "react-native-maps";
+import { Ionicons } from "@expo/vector-icons";
+import { colors } from "@/styles/global";
 
 const markerImages = {
   arts_centre: require("../../../assets/markers/art_centre.png"),
@@ -67,10 +69,12 @@ export default function PlacesMap({
         <View style={styles.placeCard}>
           <Pressable
             accessibilityRole="button"
+            accessibilityLabel="Close"
             onPress={onClose}
+            hitSlop={10}
             style={styles.closeButton}
           >
-            <Text style={styles.closeButtonText}>Close ✕</Text>
+            <Ionicons name="close" size={24} color={colors.text} />
           </Pressable>
 
           <Text style={styles.placeTitle}>{selectedPlace.name}</Text>
@@ -85,9 +89,11 @@ export default function PlacesMap({
 
           <ScrollView style={styles.activityList}>
             {activitiesLoading ? (
-              <Text>Activities are loading.</Text>
+              <Text style={styles.bodyText}>Activities are loading.</Text>
             ) : selectedActivities.length === 0 ? (
-              <Text>No activities listed for this place.</Text>
+              <Text style={styles.bodyText}>
+                No activities listed for this place.
+              </Text>
             ) : (
               selectedActivities.map((activity) => (
                 <Pressable
@@ -124,11 +130,11 @@ const styles = StyleSheet.create({
     position: "absolute",
     left: 16,
     right: 16,
-    bottom: 20,
+    bottom: 16,
     maxHeight: 260,
     padding: 16,
-    borderRadius: 14,
-    backgroundColor: "white",
+    borderRadius: 24,
+    backgroundColor: colors.card,
     elevation: 6,
     zIndex: 1,
     shadowColor: "#000",
@@ -137,21 +143,28 @@ const styles = StyleSheet.create({
     shadowRadius: 6,
   },
   closeButton: {
-    alignSelf: "flex-end",
-    padding: 6,
-  },
-  closeButtonText: {
-    color: "#194988",
+    position: "absolute",
+    top: 12,
+    right: 12,
+    zIndex: 2,
   },
   placeTitle: {
     fontSize: 20,
-    fontWeight: "bold",
-    color: "#194988",
+    fontFamily: "Nunito_600SemiBold",
+    color: colors.text,
+    paddingRight: 32,
   },
   activityCount: {
     marginTop: 4,
     marginBottom: 8,
-    color: "#194988",
+    fontSize: 14,
+    fontFamily: "Nunito_600SemiBold",
+    color: colors.text,
+  },
+  bodyText: {
+    fontSize: 15,
+    fontFamily: "Nunito_600SemiBold",
+    color: colors.text,
   },
   activityList: {
     maxHeight: 150,
@@ -160,7 +173,9 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   activityLinkText: {
-    color: "#194988",
+    fontSize: 15,
+    fontFamily: "Nunito_600SemiBold",
+    color: colors.text,
     textDecorationLine: "underline",
   },
 });
