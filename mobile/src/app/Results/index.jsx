@@ -1,7 +1,8 @@
 import { View, FlatList, Text, StyleSheet } from 'react-native'
 import { EventCards, SearchForm, FilteredActivities } from '../../components'
-import { useLocalSearchParams } from 'expo-router'
+import { Stack, useLocalSearchParams } from 'expo-router'
 import { useState, useEffect } from 'react'
+import AppHeader from '@/components/AppHeader'
 import { globalStyles, colors } from '@/styles/global'
 
 export default function ResultsScreen() {
@@ -32,6 +33,16 @@ export default function ResultsScreen() {
 
   return (
     <View style={[globalStyles.container, styles.wrap]}>
+      <Stack.Screen
+        options={{
+          header: () => (
+            <View style={{ backgroundColor: colors.background, paddingTop: 60, paddingHorizontal: 20, paddingBottom: 8 }}>
+              <AppHeader />
+            </View>
+          ),
+        }}
+      />
+
       {searchString ? (
         <View style={styles.searchPill}>
           <Text style={styles.searchText}>{searchString}</Text>
@@ -47,18 +58,14 @@ export default function ResultsScreen() {
           </View>
         )}
         ListEmptyComponent={<Text>No activities found.</Text>}
-        contentContainerStyle={{ paddingBottom: 40 }}
+        contentContainerStyle={{ paddingTop: 8, paddingBottom: 40 }}
       />
     </View>
   )
 }
 
 const styles = StyleSheet.create({
-  wrap: {
-    flex: 1,
-    paddingHorizontal: 16,
-    backgroundColor: '#C1DDFF'
-  },
+  wrap: { flex: 1, paddingHorizontal: 16, backgroundColor: colors.background },
   searchPill: {
     backgroundColor: colors.white,
     borderRadius: 16,
@@ -67,7 +74,5 @@ const styles = StyleSheet.create({
     marginVertical: 20,
   },
   searchText: { fontSize: 20, color: colors.text, fontFamily: 'Nunito_700Bold' },
-  cardGap: { marginBottom: 20
-
-   },
+  cardGap: { marginBottom: 40 },
 })
