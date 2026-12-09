@@ -1,27 +1,25 @@
 import React from 'react'
-import { View, Text } from 'react-native'
-import { useLocalSearchParams } from 'expo-router'
+import { View } from 'react-native'
+import { Stack, useLocalSearchParams } from 'expo-router'
 import EventView from '../../components/EventView'
-import { useCard } from '../../contexts/CardsContexts'
-import { getSelectedActivity } from "@/lib/selectedActivity";
+import AppHeader from '@/components/AppHeader'
+import { colors } from '@/styles/global'
 
 export default function EventPage() {
   const { activity_id } = useLocalSearchParams()
-  const { cards } = useCard()
-
-  const selected = getSelectedActivity()
-  const activity =
-    selected && String(selected.activity_id) === String(activity_id)
-      ? selected
-      : cards.find((c) => String(c.activity_id) === String(activity_id))
-
-  if (!activity) {
-    return <Text>Activity not found.</Text>
-  }
 
   return (
-    <View>
-      <EventView activity={activity} />
+    <View style={{ flex: 1 }}>
+      <Stack.Screen
+        options={{
+          header: () => (
+            <View style={{ backgroundColor: colors.background, paddingTop: 60, paddingHorizontal: 20, paddingBottom: 8 }}>
+              <AppHeader />
+            </View>
+          ),
+        }}
+      />
+      <EventView activity_id={activity_id} />
     </View>
   )
 }
