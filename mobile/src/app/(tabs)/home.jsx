@@ -1,3 +1,4 @@
+import { Link } from "expo-router";
 import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
@@ -96,6 +97,7 @@ export default function Home() {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Places</Text>
+      <Text>to go<Link href={'/Login'}>login</Link></Text>
 
       <MapFilterButtons
         options={PLACE_FILTERS}
