@@ -4,6 +4,8 @@ export const PLACE_FILTERS = [
   { key: "has_quiet_environment", label: "Quiet environment" },
   { key: "has_communication_support", label: "Communication support" },
   { key: "has_low_sensory_environment", label: "Low sensory environment" },
+  { key: "is_small_group", label: "Group setting" },
+
 ];
 
 export function filterPlaces(places, activeFilter) {

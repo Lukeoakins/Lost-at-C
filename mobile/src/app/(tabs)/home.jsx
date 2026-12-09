@@ -5,6 +5,7 @@ import {
   StyleSheet,
   Text,
   View,
+  Pressable
 } from "react-native";
 import { useRouter } from "expo-router";
 
@@ -16,6 +17,7 @@ import {
   PLACE_FILTERS,
 } from "../../lib/placeFilters";
 import { colors } from "@/styles/global";
+import { Ionicons } from "@expo/vector-icons";
 
 const PLACES_URL = `${process.env.EXPO_PUBLIC_API_URL}/places`;
 
@@ -25,6 +27,7 @@ export default function Home() {
   const [error, setError] = useState("");
   const [activeFilter, setActiveFilter] = useState(null);
   const [selectedPlace, setSelectedPlace] = useState(null);
+  const [welcomeDismissed, setWelcomeDismissed] = useState(false);
 
   const { cards } = useCard();
   const router = useRouter();
@@ -133,16 +136,26 @@ export default function Home() {
           onSelect={handleFilterSelect}
         />
 
-        {!selectedPlace && (
-          <View style={styles.welcomeCard} pointerEvents="none">
-            <Text style={styles.welcomeTitle}>Welcome to WonderTrail!</Text>
-            <Text style={styles.welcomeText}>
-              Click on pins to find SEND friendly activities, events and
-              locations for you and your children. Use the filters at the top
-              to narrow down your search!
-            </Text>
-          </View>
-        )}
+       {!selectedPlace && !welcomeDismissed && (
+  <View style={styles.welcomeCard}>
+    <Pressable
+      style={styles.closeButton}
+      onPress={() => setWelcomeDismissed(true)}
+      hitSlop={10}
+      accessibilityRole="button"
+      accessibilityLabel="Dismiss welcome message"
+    >
+      <Ionicons name="close" size={22} color={colors.text} />
+    </Pressable>
+
+    <Text style={styles.welcomeTitle}>Welcome to WonderTrail!</Text>
+    <Text style={styles.welcomeText}>
+      Click on pins to find SEND friendly activities, events and
+      locations for you and your children. Use the filters at the top
+      to narrow down your search!
+    </Text>
+  </View>
+)}
       </View>
     </View>
   );
@@ -197,4 +210,10 @@ const styles = StyleSheet.create({
     color: colors.text,
     fontFamily: "Nunito_600SemiBold",
   },
+  closeButton: {
+  position: "absolute",
+  top: 10,
+  right: 10,
+  zIndex: 1,
+},
 });
