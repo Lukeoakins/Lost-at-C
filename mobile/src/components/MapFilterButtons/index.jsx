@@ -1,67 +1,66 @@
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
-export default function MapFilterButtons({
-  options,
-  activeFilter,
-  onSelect,
-}) {
+export default function MapFilterButtons({ options, activeFilter, onSelect }) {
   return (
-        <View style={styles.row}>
+    <View style={styles.overlay} pointerEvents="box-none">
+      <View style={styles.row} pointerEvents="box-none">
         {options.map((filter) => {
-            const isActive = activeFilter === filter.key;
+          const isActive = activeFilter === filter.key;
 
-            return (
+          return (
             <Pressable
-                key={filter.key}
-                accessibilityRole="button"
-                accessibilityState={{ selected: isActive }}
-                onPress={() => onSelect(isActive ? null : filter.key)}
-                style={[styles.button, isActive && styles.activeButton]}
+              key={filter.key}
+              accessibilityRole="button"
+              accessibilityState={{ selected: isActive }}
+              onPress={() => onSelect(isActive ? null : filter.key)}
+              style={[styles.button, isActive && styles.activeButton]}
             >
-                <Text
-                style={[
-                    styles.buttonText,
-                    isActive && styles.activeButtonText,
-                ]}
-                >
+              <Text style={[styles.buttonText, isActive && styles.activeButtonText]}>
                 {filter.label}
-                </Text>
+              </Text>
             </Pressable>
-            );
+          );
         })}
-        </View>
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-row: {
-  flexDirection: "row",
-  flexWrap: "wrap",
-  justifyContent: "space-between",
-  paddingHorizontal: 10,
-  paddingBottom: 6,
-},
-button: {
-  width: "48%",
-  minHeight: 40,
-  marginBottom: 6,
-  paddingHorizontal: 8,
-  paddingVertical: 6,
-  borderRadius: 14,
-  backgroundColor: "#F0F7FF",
-  justifyContent: "center",
-},
-buttonText: {
-  color: "#194988",
-  fontSize: 12,
-},
-activeButton: {
-  backgroundColor: "#194988",
-  borderWidth: 1,
-  borderColor: "#12366B",
-},
-activeButtonText: {
-  color: "#FFFFFF",
-  fontWeight: "600",
-},
+  overlay: {
+    position: "absolute",
+    top: 10,
+    left: 0,
+    right: 0,
+    zIndex: 10,
+  },
+  row: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+    paddingHorizontal: 10,
+  },
+  button: {
+    width: "48%",
+    minHeight: 40,
+    marginBottom: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 6,
+    borderRadius: 14,
+    backgroundColor: "#F0F7FF",
+    justifyContent: "center",
+    // slight shadow so the buttons stay readable over the map
+    shadowColor: "#000",
+    shadowOpacity: 0.2,
+    shadowRadius: 4,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 4,
+  },
+  buttonText: { color: "#194988", fontSize: 12 },
+  activeButton: {
+    backgroundColor: "#194988",
+    borderWidth: 1,
+    borderColor: "#12366B",
+  },
+  activeButtonText: { color: "#FFFFFF", fontWeight: "600" },
 });
