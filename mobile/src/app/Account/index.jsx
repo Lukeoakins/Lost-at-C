@@ -19,7 +19,7 @@ export default function Account() {
   return (
     <>
     <View>
-      <Pressable onPress={handleSubmit} style={({ pressed }) => [globalStyles.button,{ marginTop: 30, marginLeft:130},pressed && { opacity: 0.6 },]} ><Text>LOG-OUT</Text></Pressable>
+      <Pressable onPress={handleSubmit} style={({ pressed }) => [globalStyles.logoutButton,{ marginTop: "100%", marginLeft: "10%", backgroundColor: "red"},pressed && { opacity: 0.6 },]} ><Text style={{color:"white"}}>LOG-OUT</Text></Pressable>
     </View>
     </>
   )

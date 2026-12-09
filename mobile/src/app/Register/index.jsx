@@ -27,10 +27,6 @@ export default function Register(){
     return (
         <>
         <View>
-            <View className='logoContainer'>
-            <Text className='logo'>SENDsearch</Text>
-            </View>
-
             <View>
                 <View className='inputForms'>
                     <View className='usernameForm'>
