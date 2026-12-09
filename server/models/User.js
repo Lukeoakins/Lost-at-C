@@ -30,7 +30,7 @@ class User {
             [username]
         );
 
-        if (response.rows.length === 0) return null;
+        if (response.rows.length === 0) throw new Error("Unable to locate user.");
         if (response.rows.length > 1) throw new Error("Duplicate username in database.");
 
         return new User(response.rows[0]);
