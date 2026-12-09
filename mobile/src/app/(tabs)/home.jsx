@@ -1,3 +1,4 @@
+import { Link } from "expo-router";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 import MapView, { Marker } from "react-native-maps";
@@ -42,6 +43,7 @@ export default function Home() {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Places</Text>
+      <Text>to go<Link href={'/Login'}>login</Link></Text>
 
       <MapView
         style={styles.map}
