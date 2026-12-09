@@ -1,13 +1,32 @@
+import { Link } from "expo-router";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
-import MapView, { Marker } from "react-native-maps";
+import {
+  ActivityIndicator,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
+import { useRouter } from "expo-router";
 
-const PLACES_URL = "https://lost-at-c.onrender.com/places";
+import MapFilterButtons from "../../components/MapFilterButtons";
+import PlacesMap from "../../components/PlacesMap";
+import { useCard } from "../../contexts/CardsContexts";
+import {
+  filterPlaces,
+  PLACE_FILTERS,
+} from "../../lib/placeFilters";
+
+const PLACES_URL = `${process.env.EXPO_PUBLIC_API_URL}/places`;
 
 export default function Home() {
   const [places, setPlaces] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loadingPlaces, setLoadingPlaces] = useState(true);
   const [error, setError] = useState("");
+  const [activeFilter, setActiveFilter] = useState(null);
+  const [selectedPlace, setSelectedPlace] = useState(null);
+
+  const { cards } = useCard();
+  const router = useRouter();
 
   useEffect(() => {
     async function loadPlaces() {
@@ -24,7 +43,7 @@ export default function Home() {
         console.error("Could not load places:", err);
         setError("Could not load places. Check the API connection.");
       } finally {
-        setLoading(false);
+        setLoadingPlaces(false);
       }
     }
 
@@ -39,48 +58,81 @@ export default function Home() {
       Number.isFinite(Number(place.longitude))
   );
 
+  const visiblePlaces = filterPlaces(
+    placesWithCoordinates,
+    activeFilter
+  );
+
+  const selectedActivities = selectedPlace
+    ? [
+        ...new Map(
+          cards
+            .filter(
+              (activity) =>
+                String(activity.place_id) ===
+                String(selectedPlace.place_id)
+            )
+            .map((activity) => [
+              String(activity.activity_id),
+              activity,
+            ])
+        ).values(),
+      ]
+    : [];
+
+  function handleFilterSelect(nextFilter) {
+    setActiveFilter(nextFilter);
+    setSelectedPlace(null);
+  }
+
+  function handleActivityPress(activity) {
+    router.push({
+      pathname: "/EventPage",
+      params: {
+        activity_id: String(activity.activity_id),
+      },
+    });
+  }
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Places</Text>
+      <Text>to go<Link href={'/Login'}>login</Link></Text>
 
-      <MapView
-        style={styles.map}
-        initialRegion={{
-          latitude: 51.515,
-          longitude: -0.15,
-          latitudeDelta: 0.09,
-          longitudeDelta: 0.09,
-        }}
-      >
-        {placesWithCoordinates.map((place) => (
-          <Marker
-            key={place.place_id}
-            coordinate={{
-              latitude: Number(place.latitude),
-              longitude: Number(place.longitude),
-            }}
-            title={place.name}
-            description={place.address}
-          />
-        ))}
-      </MapView>
+      <MapFilterButtons
+        options={PLACE_FILTERS}
+        activeFilter={activeFilter}
+        onSelect={handleFilterSelect}
+      />
 
-      {loading && (
-        <View style={styles.message}>
+      {loadingPlaces && (
+        <View style={styles.status}>
           <ActivityIndicator />
           <Text>Loading places…</Text>
         </View>
       )}
 
-      {!loading && error !== "" && (
-        <Text style={styles.message}>{error}</Text>
+      {!loadingPlaces && error !== "" && (
+        <Text style={styles.statusText}>{error}</Text>
       )}
 
-      {!loading && !error && placesWithCoordinates.length === 0 && (
-        <Text style={styles.message}>
-          No places with coordinates were returned.
+      {!loadingPlaces && error === "" && visiblePlaces.length === 0 && (
+        <Text style={styles.statusText}>
+          {activeFilter
+            ? "No places match this filter."
+            : "No places with coordinates were returned."}
         </Text>
       )}
+
+      <PlacesMap
+        places={visiblePlaces}
+        selectedPlace={selectedPlace}
+        selectedActivities={selectedActivities}
+        activitiesLoading={cards.length === 0}
+        onPlaceSelect={setSelectedPlace}
+        onClose={() => setSelectedPlace(null)}
+        onActivityPress={handleActivityPress}
+      />
     </View>
   );
 }
@@ -95,11 +147,15 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: "600",
   },
-  map: {
-    flex: 1,
+  status: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 8,
+    gap: 8,
   },
-  message: {
-    padding: 12,
+  statusText: {
+    padding: 8,
     textAlign: "center",
   },
 });

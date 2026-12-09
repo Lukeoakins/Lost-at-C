@@ -29,3 +29,5 @@ coverage/
 # Local databases (if you use SQLite)
 *.sqlite
 *.db
+
+.expo
