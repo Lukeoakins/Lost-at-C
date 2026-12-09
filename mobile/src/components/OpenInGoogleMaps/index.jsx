@@ -45,13 +45,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#194988',
     borderRadius: 10,
-    marginTop: 20,
+    marginTop: 30,
     marginBottom: 24,
     padding: 14,
   },
   buttonText: {
     color: '#fff',
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: '600',
   },
 });
