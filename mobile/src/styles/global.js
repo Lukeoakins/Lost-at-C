@@ -5,10 +5,14 @@ export const colors = {
   text: '#194988',
   logo: '#FFAD14',
   card: '#DCF2FF',
-  primary: '#5b4de0', // estimate: heading purple, not in your list
-  white: '#ffffff',   // estimate: chat bubble
-  logoShadow: '#8a4b00', // estimate: logo drop shadow
-  tabBar: '#e3e8f3',  // estimate: bottom tab bar
+  primary: '#5b4de0', 
+  white: '#ffffff',   
+  logoShadow: '#8a4b00',
+  tabBar: '#e3e8f3', 
+  header: '#242444',
+surface: '#DCF2FF',
+textSecondary: '#a0a0b0',
+alert: '#ff5252', 
 };
 
 export const globalStyles = StyleSheet.create({
@@ -30,6 +34,30 @@ export const globalStyles = StyleSheet.create({
     fontWeight: '600',
     color: colors.primary,
   },
+  sectionTitle: {
+  fontSize: 18,
+  fontWeight: '600',
+  color: colors.textSecondary,
+  marginTop: 30,
+  marginBottom: 16,
+},
+empty: {
+  color: colors.textSecondary,
+  fontSize: 14,
+},
+header: {
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  alignItems: 'center',
+},
+logo: {
+  fontSize: 32,
+  fontFamily: 'LilitaOne_400Regular',
+  color: colors.logo,
+  textShadowColor: colors.logoShadow,
+  textShadowOffset: { width: 2, height: 2 },
+  textShadowRadius: 1,
+},
   card: {
     backgroundColor: colors.card,
     borderRadius: 24,

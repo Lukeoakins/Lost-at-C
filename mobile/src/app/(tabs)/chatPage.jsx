@@ -18,6 +18,7 @@ import { setSelectedActivity } from "@/lib/selectedActivity";
 
 // Adapts a database row to the shape EventCards expects
 const toCardEvent = (a) => ({
+  activity_id: a.activity_id,
   activity_name: a.name,
   age_min: a.age_min ?? 0,
   age_max: a.age_max ?? 18,
@@ -66,11 +67,7 @@ export default function ChatScreen() {
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       <ScrollView contentContainerStyle={globalStyles.content}>
-        <View style={styles.header}>
-          <Text style={styles.logo}>WonderTrail</Text>
-          <Ionicons name="person-outline" size={40} color={colors.text} />
-        </View>
-
+        
         <Text style={[globalStyles.title, styles.heading]}>
           Ask TrailGuide for help!
         </Text>
@@ -129,6 +126,7 @@ export default function ChatScreen() {
     </KeyboardAvoidingView>
   );
 }
+
 
 const styles = StyleSheet.create({
   header: {

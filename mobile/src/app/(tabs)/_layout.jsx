@@ -1,12 +1,18 @@
 import { colors } from "@/styles/global";
 import { Tabs } from "expo-router";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
+import AppHeader from "@/components/AppHeader";
+import { View } from "react-native";
 
 export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        headerShown: false,
+        header: () => (
+          <View style={{ backgroundColor: colors.background, paddingTop: 60, paddingHorizontal: 20, paddingBottom: 8 }}>
+            <AppHeader />
+          </View>
+        ),
         tabBarStyle: {
           backgroundColor: colors.background,
           borderTopColor: colors.surface,
@@ -59,5 +65,5 @@ export default function TabLayout() {
         }}
       />
     </Tabs>
-  )
+  );
 }

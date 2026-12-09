@@ -1,24 +1,27 @@
-import { useLocalSearchParams } from 'expo-router'
+import React from 'react'
 import { View, Text } from 'react-native'
+import { useLocalSearchParams } from 'expo-router'
 import EventView from '../../components/EventView'
-import { getSelectedActivity } from '@/lib/selectedActivity'
+import { useCard } from '../../contexts/CardsContexts'
+import { getSelectedActivity } from "@/lib/selectedActivity";
 
-export default function EventScreen() {
+export default function EventPage() {
   const { activity_id } = useLocalSearchParams()
+  const { cards } = useCard()
+
   const selected = getSelectedActivity()
-
   const activity =
-    activity_id && String(selected?.activity_id) !== String(activity_id)
-      ? undefined
-      : selected
+    selected && String(selected.activity_id) === String(activity_id)
+      ? selected
+      : cards.find((c) => String(c.activity_id) === String(activity_id))
 
-  if (!activity_id && !activity) {
-    return <Text>No activity selected.</Text>
+  if (!activity) {
+    return <Text>Activity not found.</Text>
   }
 
   return (
     <View>
-      <EventView activity_id={activity_id} activity={activity} />
+      <EventView activity={activity} />
     </View>
   )
 }
