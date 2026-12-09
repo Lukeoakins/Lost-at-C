@@ -1,6 +1,8 @@
 import { View, Text, StyleSheet, Image } from 'react-native'
 import { useState, useEffect } from 'react'
 import { Ionicons } from "@react-native-vector-icons/ionicons";
+import OpenInGoogleMaps from '../OpenInGoogleMaps';
+
 
 export default function EventView({ activity_id, activity }) {
   const id = activity_id ?? activity?.activity_id
@@ -85,6 +87,10 @@ export default function EventView({ activity_id, activity }) {
           Weblink: {link}
         </Text>
       ) : null}
+      <OpenInGoogleMaps
+      latitude={event.latitude}
+      longitude={event.longitude}
+    />
     </View>
   )
 }
