@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 
 export default function MapFilterButtons({ options, activeFilter, onSelect }) {
   return (
@@ -15,7 +15,17 @@ export default function MapFilterButtons({ options, activeFilter, onSelect }) {
               onPress={() => onSelect(isActive ? null : filter.key)}
               style={[styles.button, isActive && styles.activeButton]}
             >
-              <Text style={[styles.buttonText, isActive && styles.activeButtonText]}>
+              {filter.icon ? (
+                <Image
+                  source={filter.icon}
+                  style={styles.icon}
+                  resizeMode="contain"
+                />
+              ) : null}
+              <Text
+                numberOfLines={2}
+                style={[styles.buttonText, isActive && styles.activeButtonText]}
+              >
                 {filter.label}
               </Text>
             </Pressable>
@@ -41,22 +51,25 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
   },
   button: {
-    width: "48%",
-    minHeight: 40,
-    marginBottom: 6,
-    paddingHorizontal: 8,
-    paddingVertical: 6,
-    borderRadius: 14,
-    backgroundColor: "#F0F7FF",
-    justifyContent: "center",
-    // slight shadow so the buttons stay readable over the map
-    shadowColor: "#000",
-    shadowOpacity: 0.2,
-    shadowRadius: 4,
-    shadowOffset: { width: 0, height: 2 },
-    elevation: 4,
-  },
-  buttonText: { color: "#194988", fontSize: 12 },
+  width: "32%",
+  minHeight: 44,
+  marginBottom: 6,
+  paddingHorizontal: 8,
+  paddingVertical: 6,
+  borderRadius: 14,
+  backgroundColor: "#F0F7FF",
+  flexDirection: "row",
+  alignItems: "center",
+  justifyContent: "flex-start",
+  gap: 6,
+  shadowColor: "#000",
+  shadowOpacity: 0.2,
+  shadowRadius: 4,
+  shadowOffset: { width: 0, height: 2 },
+  elevation: 4,
+},
+icon: { width: 20, height: 20 },
+buttonText: { color: "#194988", fontSize: 12, flexShrink: 1 },
   activeButton: {
     backgroundColor: "#194988",
     borderWidth: 1,
