@@ -68,12 +68,18 @@ const styles = StyleSheet.create({
   shadowOffset: { width: 0, height: 2 },
   elevation: 4,
 },
+buttonText: {
+  color: "#194988",
+  fontSize: 11,
+  flexShrink: 1,
+  fontFamily: "Nunito_600SemiBold",
+},
 icon: { width: 20, height: 20 },
-buttonText: { color: "#194988", fontSize: 12, flexShrink: 1 },
+
   activeButton: {
     backgroundColor: "#194988",
     borderWidth: 1,
     borderColor: "#12366B",
   },
-  activeButtonText: { color: "#FFFFFF", fontWeight: "600" },
+ activeButtonText: { color: "#FFFFFF", fontFamily: "Nunito_700Bold" },
 });
