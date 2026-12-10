@@ -1,18 +1,33 @@
-import { View, Text, Pressable } from 'react-native'
+import { View, Text, Pressable, StyleSheet } from 'react-native'
 import { Link } from 'expo-router'
 import { Ionicons } from '@expo/vector-icons'
-import { globalStyles, colors } from '@/styles/global'
 
 export default function AppHeader() {
   return (
-    <View style={globalStyles.header}>
-      <Text style={globalStyles.logo}>WonderTrail</Text>
+    <View style={styles.header}>
+      <Text style={styles.logo}>WonderTrail</Text>
 
       <Link href="/Login" asChild>
         <Pressable hitSlop={10} accessibilityRole="button" accessibilityLabel="Log in">
-          <Ionicons name="person-outline" size={40} color={colors.text} />
+          <Ionicons name="person-outline" size={40} color="#194988" />
         </Pressable>
       </Link>
     </View>
   )
 }
+
+const styles = StyleSheet.create({
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  logo: {
+    fontSize: 32,
+    fontFamily: 'LilitaOne_400Regular',
+    color: '#FFAD14',
+    textShadowColor: '#8a4b00',
+    textShadowOffset: { width: 2, height: 2 },
+    textShadowRadius: 1,
+  },
+})

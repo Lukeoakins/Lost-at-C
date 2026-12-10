@@ -44,6 +44,17 @@ export const globalStyles = StyleSheet.create({
     paddingHorizontal: 16,
     fontSize: 18,
     },
+    logoutButton: {
+    width: "100%",
+    maxWidth: "80%",
+    backgroundColor: "red",
+    borderWidth: 2,
+    borderColor: "#000000",
+    borderRadius: 10,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    fontSize: 18,
+    },
     title: {
         fontSize: 25,
         fontFamily: `Nunito_700Bold`,
@@ -53,5 +64,11 @@ export const globalStyles = StyleSheet.create({
         fontSize: 15,
         fontFamily: `Nunito_600SemiBold`,
         color: `#194988`,
+    },
+    logText: {
+        fontSize: 30,
+        fontFamily: `Nunito_600SemiBold`,
+        color: `#194988`,
+        textAlign: "center"
     },
 });

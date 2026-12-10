@@ -353,5 +353,202 @@ VALUES
     (1, 2),
     (1, 3),
     (1, 4);
+
+-- ------------------------------------------------------------------------------------------------------
+-- ------------------------------------------------------------------------------------------------------
+-- ------------------------------------------------------------------------------------------------------
+-- ------------------------------------------------------------------------------------------------------
+INSERT INTO places (
+    name, description, place_type, address, postcode,
+    latitude, longitude,
+    telephone, website, is_always_open
+)
+VALUES
+(
+    'Horniman Museum and Gardens',
+    'Free museum and gardens with natural history, world cultures and musical instruments',
+    'museum',
+    '100 London Road, Forest Hill, London',
+    'SE23 3PQ',
+    51.4411, -0.0610,
+    '020 8699 1872',
+    'https://www.horniman.ac.uk/',
+    false
+),
+(
+    'London Transport Museum',
+    'Museum of London''s urban transport history in Covent Garden',
+    'museum',
+    'Covent Garden Piazza, London',
+    'WC2E 7BB',
+    51.5122, -0.1213,
+    NULL,
+    'https://www.ltmuseum.co.uk/',
+    false
+),
+(
+    'National Army Museum',
+    'Free museum covering the British Army from the 1600s to the present day',
+    'museum',
+    'Royal Hospital Road, Chelsea, London',
+    'SW3 4HT',
+    51.4871, -0.1618,
+    '020 7730 0717',
+    'https://www.nam.ac.uk/',
+    false
+),
+(
+    'IWM London',
+    'Free museum about people''s experiences of war from the First World War to the present',
+    'museum',
+    'Lambeth Road, London',
+    'SE1 6HZ',
+    51.49615, -0.11287,
+    '020 7416 5000',
+    'https://www.iwm.org.uk/visits/iwm-london',
+    false
+),
+(
+    'London Museum Docklands',
+    'Free museum in a historic warehouse covering the history of the port and river',
+    'museum',
+    'No. 1 Warehouse, West India Quay, London',
+    'E14 4AL',
+    51.5063, -0.0227,
+    '020 7001 9844',
+    'https://www.londonmuseum.org.uk/docklands/',
+    false
+),
+(
+    'V&A South Kensington',
+    'Museum of art, design and performance',
+    'museum',
+    'Cromwell Road, South Kensington, London',
+    'SW7 2RL',
+    51.4966, -0.1722,
+    NULL,
+    'https://www.vam.ac.uk/southkensington',
+    false
+),
+(
+    'London Museum (Smithfield)',
+    'Free museum of London''s history, opened at Smithfield in November 2026',
+    'museum',
+    'West Smithfield, London',
+    'EC1A 9AG',
+    51.5199, -0.1013,
+    NULL,
+    'https://www.londonmuseum.org.uk/',
+    false
+),
+(
+    'Wellcome Collection',
+    'Free museum and library exploring health, medicine and human experience',
+    'museum',
+    '183 Euston Road, London',
+    'NW1 2BE',
+    51.5256, -0.1342,
+    NULL,
+    'https://wellcomecollection.org/',
+    false
+),
+(
+    'The Postal Museum',
+    'Museum of postal history with the Mail Rail ride',
+    'museum',
+    '15-20 Phoenix Place, London',
+    'WC1X 0DA',
+    51.5237, -0.1150,
+    NULL,
+    'https://www.postalmuseum.org/',
+    false
+),
+(
+    'Diana, Princess of Wales Memorial Playground',
+    'Inclusive playground in Kensington Gardens with a pirate galleon and sensory trail',
+    'playground',
+    'Broad Walk, Kensington Gardens, London',
+    'W2 4RU',
+    51.5085, -0.1885,
+    '020 7298 2141',
+    'https://www.royalparks.org.uk/visit/parks/kensington-gardens/diana-memorial-playground',
+    false
+);
+
+
+-- 2. OPENING HOURS
+-- Assumes day_of_week 1 = Monday ... 7 = Sunday (ISO). Change the NAM rows if your data uses 1 = Sunday.
+-- Only places with hours confirmed on an official or listing page are included.
+-- Not included (hours not confirmed): V&A, London Museum Smithfield, Wellcome, Postal Museum.
+-- Diana Playground has seasonal hours, so it is left out too.
+INSERT INTO place_opening_hours (
+    place_id, day_of_week, opening_time, closing_time
+)
+SELECT
+    p.place_id,
+    d,
+    h.open_t::time,
+    h.close_t::time
+FROM (
+    VALUES
+        ('Horniman Museum and Gardens', '10:00', '17:30'),
+        ('London Transport Museum',     '10:00', '18:00'),
+        ('IWM London',                  '10:00', '18:00'),
+        ('London Museum Docklands',     '10:00', '17:00')
+) AS h(name, open_t, close_t)
+JOIN places p ON p.name = h.name
+CROSS JOIN generate_series(1, 7) AS d;
+
+-- National Army Museum: closed Mondays, Tue-Sun 10:00-17:30
+INSERT INTO place_opening_hours (
+    place_id, day_of_week, opening_time, closing_time
+)
+SELECT p.place_id, d, '10:00'::time, '17:30'::time
+FROM places p
+CROSS JOIN generate_series(2, 7) AS d
+WHERE p.name = 'National Army Museum';
+
+
+-- 3. LISTINGS FOR PLACES
+-- Order: quiet, low_sensory, step_free, trained_staff, communication, small_group
+-- true = the venue's own page states this provision.
+-- false = not confirmed (NOT the same as "no").
+-- quiet          : dedicated quiet room/space or regular quiet-hour sessions
+-- low_sensory    : ear defenders, sensory kits or a sensory map offered
+-- step_free      : step-free entrance and lift
+-- trained_staff  : false everywhere, no source confirmed staff training
+-- communication  : visual story, sensory map or hearing loops
+-- small_group    : false everywhere, these are large venues
+INSERT INTO listings (
+    place_id,
+    has_quiet_environment,
+    has_low_sensory_environment,
+    has_step_free_access,
+    has_trained_staff,
+    has_communication_support,
+    is_small_group
+)
+SELECT
+    p.place_id,
+    v.q,
+    v.s,
+    v.a,
+    v.t,
+    v.c,
+    v.g
+FROM (
+    VALUES
+        ('Horniman Museum and Gardens',                  true,  true,  true,  false, true,  false),
+        ('London Transport Museum',                      false, true,  false, false, true,  false),
+        ('National Army Museum',                         false, true,  true,  false, true,  false),
+        ('IWM London',                                   true,  true,  true,  false, false, false),
+        ('London Museum Docklands',                      true,  true,  true,  false, true,  false),
+        ('V&A South Kensington',                         true,  true,  true,  false, false, false),
+        ('London Museum (Smithfield)',                   true,  true,  true,  false, false, false),
+        ('Wellcome Collection',                          false, false, true,  false, true,  false),
+        ('The Postal Museum',                            false, true,  false, false, true,  false),
+        ('Diana, Princess of Wales Memorial Playground', false, false, false, false, false, false)
+) AS v(name, q, s, a, t, c, g)
+JOIN places p ON p.name = v.name;
     
 COMMIT;
