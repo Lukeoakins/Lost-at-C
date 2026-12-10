@@ -1,21 +1,10 @@
-import { ScrollView, Text, View } from 'react-native'
-import { useCard } from '../../contexts/CardsContexts'
-import { EventCards } from '../../components'
+import SendCriteriaList from '../../components/SendCriteriaList'
 
-export default function staffTrainingandAwarenessScreen() {
-
-  const { cards } = useCard()
-
-  function renderList() {
-    console.log('Filtered activities')
-    return cards
-      .filter(event => event.activity_listing.has_trained_staff === true)
-      .map(event => 
-        <EventCards key={event.activity_id} event={event} />)
-  }
+export default function TrainedStaffScreen() {
   return (
-    <ScrollView>
-        { renderList()}
-    </ScrollView>
+    <SendCriteriaList
+      title="Trained staff"
+      criteria="has_trained_staff"
+    />
   )
 }
