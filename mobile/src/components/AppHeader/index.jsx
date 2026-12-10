@@ -7,8 +7,8 @@ export default function AppHeader() {
     <View style={styles.header}>
       <Text style={styles.logo}>WonderTrail</Text>
 
-      <Link href="/Login" asChild>
-        <Pressable hitSlop={10} accessibilityRole="button" accessibilityLabel="Log in">
+      <Link href="/Account" asChild>
+        <Pressable hitSlop={10} accessibilityRole="button" accessibilityLabel="Account">
           <Ionicons name="person-outline" size={40} color="#194988" />
         </Pressable>
       </Link>
