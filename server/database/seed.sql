@@ -551,4 +551,318 @@ FROM (
 ) AS v(name, q, s, a, t, c, g)
 JOIN places p ON p.name = v.name;
     
+
+INSERT INTO places (
+    name, description, place_type, address, postcode,
+    latitude, longitude,
+    telephone, website, is_always_open
+)
+VALUES
+(
+    'London Zoo',
+    'ZSL conservation zoo in Regent''s Park with relaxed tours and sensory and visual stories',
+    'zoo',
+    'Outer Circle, Regent''s Park, London',
+    'NW1 4RY',
+    51.5353, -0.1534,
+    NULL,
+    'https://www.londonzoo.org/plan-your-visit/accessibility',
+    false
+),
+(
+    'Kew Gardens',
+    'Royal Botanic Gardens with a Children''s Garden and quiet sessions for SEND visitors',
+    'park',
+    'Kew, Richmond, London',
+    'TW9 3AB',
+    51.4787, -0.2956,
+    '020 8332 5655',
+    'https://www.kew.org/kew-gardens/families',
+    false
+),
+(
+    'WWT London Wetland Centre',
+    '105-acre urban wetland reserve with a sensory map and quiet places',
+    'park',
+    'Queen Elizabeth''s Walk, Barnes, London',
+    'SW13 9WT',
+    51.4777, -0.2336,
+    '020 8409 4400',
+    'https://www.wwt.org.uk/wetland-centres/london/plan-your-visit/accessibility',
+    false
+),
+(
+    'Discover Children''s Story Centre',
+    'Story centre for ages 0-11 with a story garden, sensory adapted sessions and a free SEND Saturday club',
+    'arts_centre',
+    '383-387 High Street, Stratford, London',
+    'E15 4QZ',
+    51.5405, 0.0001,
+    '020 8536 5555',
+    'https://discover.org.uk/access/',
+    false
+),
+(
+    'Vauxhall City Farm',
+    'Community city farm with designated quiet spaces',
+    'zoo',
+    '165 Tyers Street, Vauxhall, London',
+    'SE11 5HS',
+    51.4857, -0.1224,
+    '020 7582 4204',
+    'https://www.vauxhallcityfarm.org/',
+    false
+),
+(
+    'Kentish Town City Farm',
+    'London''s first city farm, offering education and outdoor therapy including for people with special needs',
+    'zoo',
+    '1 Cressfield Close, Kentish Town, London',
+    'NW5 4BN',
+    51.5527, -0.1471,
+    NULL,
+    'https://www.kcityfarm.org.uk/',
+    false
+),
+(
+    'Mudchute Park and Farm',
+    'One of the largest city farms in London, with over 100 animals on the Isle of Dogs',
+    'zoo',
+    'Pier Street, Isle of Dogs, London',
+    'E14 3HP',
+    51.4930, -0.0111,
+    '020 7515 5901',
+    'https://www.mudchute.org/',
+    false
+),
+(
+    'Centre for Wildlife Gardening',
+    'London Wildlife Trust site running free SEND nature sessions',
+    'park',
+    '28 Marsden Road, Peckham, London',
+    'SE15 4EE',
+    51.4673, -0.0602,
+    NULL,
+    'https://www.wildlondon.org.uk/',
+    false
+),
+(
+    'Camley Street Natural Park',
+    'London Wildlife Trust nature reserve in King''s Cross with SEND nature discovery sessions',
+    'park',
+    '12 Camley Street, King''s Cross, London',
+    'N1C 4PW',
+    51.5368, -0.1269,
+    '020 3897 6150',
+    'https://www.wildlondon.org.uk/nature-reserves/camley-street-natural-park',
+    false
+),
+(
+    'Walthamstow Wetlands',
+    'Large free nature reserve with a visitor centre in a Victorian engine house',
+    'park',
+    '2 Forest Road, Walthamstow, London',
+    'N17 9NH',
+    51.5859, -0.0555,
+    NULL,
+    'https://www.wildlondon.org.uk/',
+    false
+),
+(
+    'Woodberry Wetlands',
+    'Nature reserve in Stoke Newington with level access paths',
+    'park',
+    'Bethune Road, Stoke Newington, London',
+    'N16 5HQ',
+    51.5712, -0.0933,
+    NULL,
+    'https://www.wildlondon.org.uk/',
+    false
+),
+(
+    'Polka Theatre',
+    'Children''s theatre in Wimbledon offering relaxed performances since 2006',
+    'arts_centre',
+    '240 The Broadway, Wimbledon, London',
+    'SW19 1SB',
+    51.4217, -0.2056,
+    '020 8543 4888',
+    'https://polkatheatre.com/your-visit/access-support/',
+    false
+),
+(
+    'Unicorn Theatre',
+    'Children''s theatre at London Bridge with relaxed performances and trained Access Assistants',
+    'arts_centre',
+    '147 Tooley Street, London',
+    'SE1 2HZ',
+    51.5047, -0.0824,
+    NULL,
+    'https://unicorntheatre.com/about/access',
+    false
+),
+(
+    'Little Angel Theatre',
+    'Puppet theatre in Islington with relaxed and BSL performances',
+    'arts_centre',
+    '14 Dagmar Passage, Islington, London',
+    'N1 2DN',
+    51.5368, -0.1031,
+    NULL,
+    'https://www.littleangeltheatre.com/visiting-us/access/',
+    false
+),
+(
+    'Coram''s Fields',
+    'Seven-acre park and playground in Bloomsbury with a sensory playground; adults only admitted with a child',
+    'playground',
+    '93 Guilford Street, London',
+    'WC1N 1DN',
+    51.5242, -0.1196,
+    NULL,
+    'https://coramsfields.org/',
+    false
+),
+(
+    'Golders Hill Park',
+    'Park with a play area and small zoo on the edge of Hampstead Heath',
+    'park',
+    'West Heath Road, London',
+    'NW11 7QP',
+    51.5733, -0.1957,
+    NULL,
+    NULL,
+    false
+),
+(
+    'National Maritime Museum',
+    'Free museum in Greenwich with sensory backpacks, ear defenders and sensory maps',
+    'museum',
+    'Romney Road, Greenwich, London',
+    'SE10 9NF',
+    51.4810, -0.0054,
+    NULL,
+    'https://www.rmg.co.uk/national-maritime-museum',
+    false
+),
+(
+    'Queen''s House',
+    'Historic house and art gallery in Greenwich with a quiet space and sensory map',
+    'museum',
+    'Romney Road, Greenwich, London',
+    'SE10 9NF',
+    51.4808, -0.0094,
+    NULL,
+    'https://www.rmg.co.uk/plan-your-visit/accessibility-queens-house',
+    false
+),
+(
+    'Royal Observatory Greenwich',
+    'Observatory and planetarium in Greenwich Park with ear defenders and a sensory map',
+    'museum',
+    'Blackheath Avenue, Greenwich Park, London',
+    'SE10 8XJ',
+    51.4769, -0.0005,
+    NULL,
+    'https://www.rmg.co.uk/plan-your-visit/accessibility-royal-observatory-greenwich',
+    false
+),
+(
+    'RAF Museum London',
+    'Free aviation museum in Hendon, an Autism Friendly Award venue with quiet rooms',
+    'museum',
+    'Grahame Park Way, Hendon, London',
+    'NW9 5LL',
+    51.5953, -0.2432,
+    '020 8205 2266',
+    'https://www.rafmuseum.org.uk/london/plan-your-day/accessibility',
+    false
+);
+
+
+-- 2. OPENING HOURS
+-- Assumes day_of_week 1 = Monday ... 7 = Sunday (ISO), same as the previous script.
+-- London Zoo, Camley Street and Walthamstow Wetlands use their current winter hours
+-- (they change in spring), so update these when the season changes.
+-- Not included (hours not confirmed or conflicting): Kew Gardens, WWT London Wetland Centre,
+-- Discover Children's Story Centre, Vauxhall and Kentish Town city farms, the Wildlife Trust
+-- sites other than Camley Street and Walthamstow, theatres, Coram's Fields, Golders Hill Park.
+INSERT INTO place_opening_hours (
+    place_id, day_of_week, opening_time, closing_time
+)
+SELECT
+    p.place_id,
+    d,
+    h.open_t::time,
+    h.close_t::time
+FROM (
+    VALUES
+        ('London Zoo',                     '10:00', '16:00'),
+        ('Mudchute Park and Farm',         '09:00', '17:00'),
+        ('Camley Street Natural Park',     '10:00', '16:00'),
+        ('Walthamstow Wetlands',           '09:30', '16:00'),
+        ('National Maritime Museum',       '10:00', '17:00'),
+        ('Queen''s House',                 '10:00', '17:00'),
+        ('Royal Observatory Greenwich',    '10:00', '17:00'),
+        ('RAF Museum London',              '10:00', '17:00')
+) AS h(name, open_t, close_t)
+JOIN places p ON p.name = h.name
+CROSS JOIN generate_series(1, 7) AS d;
+
+
+-- 3. LISTINGS FOR PLACES
+-- Order: quiet, low_sensory, step_free, trained_staff, communication, small_group
+-- true  = the venue's own page states this provision.
+-- false = not confirmed (NOT the same as "no").
+-- quiet          : dedicated quiet room/space, quiet sessions or designated quiet times
+-- low_sensory    : ear defenders, sensory kits, sensory map or relaxed performances
+-- step_free      : step-free access or lifts stated
+-- trained_staff  : true only where staff autism-awareness training is stated
+-- communication  : visual story, sensory map, BSL or hearing loops
+-- small_group    : false everywhere (any small-capacity sessions are event-level)
+-- Rows that are all false (Kentish Town City Farm, Mudchute, Centre for Wildlife Gardening,
+-- Coram's Fields, Golders Hill Park) have no confirmed provision yet and need checking.
+INSERT INTO listings (
+    place_id,
+    has_quiet_environment,
+    has_low_sensory_environment,
+    has_step_free_access,
+    has_trained_staff,
+    has_communication_support,
+    is_small_group
+)
+SELECT
+    p.place_id,
+    v.q,
+    v.s,
+    v.a,
+    v.t,
+    v.c,
+    v.g
+FROM (
+    VALUES
+        ('London Zoo',                        true,  true,  false, false, true,  false),
+        ('Kew Gardens',                       true,  true,  true,  false, true,  false),
+        ('WWT London Wetland Centre',         true,  true,  true,  false, true,  false),
+        ('Discover Children''s Story Centre', false, false, false, false, true,  false),
+        ('Vauxhall City Farm',                true,  false, false, false, false, false),
+        ('Kentish Town City Farm',            false, false, false, false, false, false),
+        ('Mudchute Park and Farm',            false, false, false, false, false, false),
+        ('Centre for Wildlife Gardening',     false, false, false, false, false, false),
+        ('Camley Street Natural Park',        false, false, true,  false, false, false),
+        ('Walthamstow Wetlands',              false, false, true,  false, false, false),
+        ('Woodberry Wetlands',                false, false, true,  false, false, false),
+        ('Polka Theatre',                     true,  true,  false, false, true,  false),
+        ('Unicorn Theatre',                   false, true,  false, true,  true,  false),
+        ('Little Angel Theatre',              false, true,  false, false, true,  false),
+        ('Coram''s Fields',                   false, false, false, false, false, false),
+        ('Golders Hill Park',                 false, false, false, false, false, false),
+        ('National Maritime Museum',          true,  true,  true,  true,  true,  false),
+        ('Queen''s House',                    true,  true,  false, false, true,  false),
+        ('Royal Observatory Greenwich',       false, true,  false, true,  true,  false),
+        ('RAF Museum London',                 true,  true,  true,  true,  true,  false)
+) AS v(name, q, s, a, t, c, g)
+JOIN places p ON p.name = v.name;
+
+
 COMMIT;
