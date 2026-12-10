@@ -1,11 +1,13 @@
 import { createContext, useContext, useEffect, useState } from 'react';
+import { useAuth } from "./AuthContexts";
+
 
 const FavouritesContext = createContext(null);
 const API_URL = process.env.EXPO_PUBLIC_API_URL;
 
 export function FavouritesProvider({ children }) {
-  const userId = 1; // Test ID for now
-
+    const { user, loading: authLoading } = useAuth();
+    const userId = user?.id;
   const [favouriteIds, setFavouriteIds] = useState([]);
   const [loading, setLoading] = useState(true);
 
