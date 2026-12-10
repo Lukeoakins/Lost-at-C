@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   logo: {
-    fontSize: 44,
+    fontSize: 42,
     textAlign: 'center',
     fontFamily: 'LilitaOne_400Regular',
     color: colors.logo,
