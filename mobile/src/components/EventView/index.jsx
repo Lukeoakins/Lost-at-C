@@ -1,8 +1,69 @@
-import { View, Text, StyleSheet, Image } from 'react-native'
+import { View, Text, StyleSheet, Image, ScrollView, Linking } from 'react-native'
 import { useState, useEffect } from 'react'
 import { Ionicons } from "@react-native-vector-icons/ionicons";
+import { colors } from '@/styles/global'
+import { getActivityImage } from '@/lib/activityImages'
+import SaveBtn from '../SaveBtn'
 import OpenInGoogleMaps from '../OpenInGoogleMaps';
 
+const PURPLE = '#5b4de0'
+
+const DAYS = {
+  MO: 'Mondays', TU: 'Tuesdays', WE: 'Wednesdays', TH: 'Thursdays',
+  FR: 'Fridays', SA: 'Saturdays', SU: 'Sundays',
+}
+
+// "Thursdays, 10:30 till 11:30"
+function formatSchedule(event) {
+  const rule = event.recurrence_rule ?? ''
+  let day = event.day_of_week ? `${event.day_of_week}s` : null
+
+  if (rule.includes('FREQ=DAILY')) day = 'Daily'
+
+  const byDay = rule.match(/BYDAY=([A-Z,]+)/)
+  if (byDay) {
+    day = byDay[1].split(',').map((d) => DAYS[d]).filter(Boolean).join(', ')
+  }
+
+  const short = (t) => t?.slice(0, 5)
+  const times =
+    event.start_time && event.end_time
+      ? `${short(event.start_time)} till ${short(event.end_time)}`
+      : event.start_time
+      ? short(event.start_time)
+      : ''
+
+  return [day, times].filter(Boolean).join(', ')
+}
+
+const accessibilityFeatures = [
+  { key: 'has_quiet_environment', label: 'Quiet Space' },
+  { key: 'has_low_sensory_environment', label: 'Sensory Environment' },
+  { key: 'has_step_free_access', label: 'Physical Accessibility' },
+  { key: 'has_trained_staff', label: 'Staff Training and SEND Awareness' },
+  { key: 'has_communication_support', label: 'Communication and Learning Support' },
+  { key: 'is_small_group', label: 'Group Setting and Supervision' },
+]
+
+function InfoRow({ icon, symbol, children, onPress, isLink }) {
+  return (
+    <View style={styles.infoRow}>
+      <View style={styles.infoIcon}>
+        {icon ? (
+          <Ionicons name={icon} size={24} color={PURPLE} />
+        ) : (
+          <Text style={styles.symbol}>{symbol}</Text>
+        )}
+      </View>
+      <Text
+        style={[styles.text, styles.infoText, isLink && styles.link]}
+        onPress={onPress}
+      >
+        {children}
+      </Text>
+    </View>
+  )
+}
 
 export default function EventView({ activity_id, activity }) {
   const id = activity_id ?? activity?.activity_id
@@ -26,109 +87,114 @@ export default function EventView({ activity_id, activity }) {
   const listing = event.activity_listing ?? {}
   const name = event.activity_name ?? event.name
   const link = event.website ?? event.booking_url
+  const image = getActivityImage(event.activity_id ?? id)
+  const schedule = formatSchedule(event)
 
-  const accessibilityFeatures = [
-    { key: 'is_small_group', label: 'Small group' },
-    { key: 'has_trained_staff', label: 'Trained staff' },
-    { key: 'has_step_free_access', label: 'Step-free access' },
-    { key: 'has_quiet_environment', label: 'Quiet environment' },
-    { key: 'has_communication_support', label: 'Communication support' },
-    { key: 'has_low_sensory_environment', label: 'Low sensory environment' },
-  ]
+  const price =
+    event.price == null
+      ? 'Price not listed'
+      : Number(event.price) === 0
+      ? 'Free'
+      : `£${Number(event.price).toFixed(2)}`
 
   return (
-    <View style={styles.page}>
-      <Text style={styles.title}>{name}</Text>
-      <Text>SEND Rating: {event.rating ?? 'No rating available'}</Text>
-      <Image
-        source={require('../../../assets/Kids Drawing and Painting Weekend Class at Sunny Art Centre.png')}
-        style={styles.image}
-      />
-      <Text style={styles.subtitle}>About</Text>
-      <Text style={styles.text}>{event.description}</Text>
-      <Text style={styles.text}>Age: {event.age_min} - {event.age_max}</Text>
+    <ScrollView style={styles.page} contentContainerStyle={styles.content}>
+      <View style={styles.titleRow}>
+        <Text style={styles.title}>{name}</Text>
+        {event.rating != null ? (
+          <View style={styles.rating}>
+            <Ionicons name="star" size={44} color={PURPLE} />
+            <Text style={styles.ratingText}>{event.rating}/5</Text>
+          </View>
+        ) : null}
+      </View>
 
-      <Text>
+      {image ? (
+        <Image source={image} style={styles.image} resizeMode="cover" />
+      ) : (
+        <View style={[styles.image, styles.placeholder]}>
+          <Ionicons name="image-outline" size={48} color={PURPLE} />
+        </View>
+      )}
+
+      <View style={styles.aboutRow}>
+        <Text style={styles.subtitle}>About</Text>
+        <SaveBtn activityId={event.activity_id ?? id} />
+      </View>
+      <Text style={styles.text}>{event.description}</Text>
+
+      <View style={styles.features}>
         {accessibilityFeatures
           .filter((feature) => listing[feature.key] === true)
           .map((feature) => (
-            <Text style={styles.list} key={feature.key}>
-              <Ionicons name="checkmark-circle" style={styles.tick} />
-              {feature.label}
-            </Text>
+            <View style={styles.featureRow} key={feature.key}>
+              <Ionicons name="checkmark-circle" size={22} color="#056836" />
+              <Text style={[styles.text, styles.featureText]}>{feature.label}</Text>
+            </View>
           ))}
-      </Text>
+      </View>
 
       {event.address ? (
-        <Text style={styles.text}>
-          <Ionicons name="location" style={styles.icon} />
-          Address: {event.address}, {event.postcode}
-        </Text>
+        <InfoRow icon="location">
+          {event.address}{event.postcode ? `, ${event.postcode}` : ''}
+        </InfoRow>
       ) : null}
 
-      {event.start_date ? (
-        <Text style={styles.text}>
-          <Ionicons name="calendar" style={styles.icon} />
-          Calender: {event.start_date} : {event.day_of_week} : {event.start_time} - {event.end_time}
-        </Text>
-      ) : null}
+      {schedule ? <InfoRow icon="calendar-outline">{schedule}</InfoRow> : null}
 
-      <Text style={styles.text}>
-        {event.price == null
-          ? 'Price not listed'
-          : Number(event.price) === 0
-          ? 'Free'
-          : `Price: £${event.price}`}
-      </Text>
+      <InfoRow symbol="£">{price}</InfoRow>
 
       {link ? (
-        <Text style={styles.text}>
-          <Ionicons name="at" style={styles.icon} />
-          Weblink: {link}
-        </Text>
+        <InfoRow icon="at" isLink onPress={() => Linking.openURL(link)}>
+          {link}
+        </InfoRow>
       ) : null}
-      <OpenInGoogleMaps
-      latitude={event.latitude}
-      longitude={event.longitude}
-    />
-    </View>
+
+      <OpenInGoogleMaps latitude={event.latitude} longitude={event.longitude} />
+    </ScrollView>
   )
 }
 
 const styles = StyleSheet.create({
-  icon: {
-    color: '#31258b',
-  },
-  tick: {
-    color: '#056836',
-  },
-  list: {
+  page: { flex: 1, backgroundColor: colors.background },
+  content: { paddingHorizontal: 16, paddingBottom: 40 },
+  titleRow: {
     flexDirection: 'row',
-    alignItems:'centre'
-  },
-  label: {
-    fontSize: 14,
-    color: '#a0a0b0',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    marginTop: 8,
+    marginBottom: 12,
   },
   title: {
+    flex: 1,
     fontSize: 25,
-    fontWeight: 'bold',
     color: '#194988',
-    marginTop: 4,
+    fontFamily: 'Nunito_700Bold',
+    paddingRight: 12,
   },
-  subtitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#194988',
-    marginTop: 2,
+  rating: { alignItems: 'center' },
+  ratingText: { fontSize: 16, color: '#194988', fontFamily: 'Nunito_600SemiBold' },
+  image: { width: '100%', height: 200, borderRadius: 4 },
+  placeholder: {
+    backgroundColor: '#DCF2FF',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  text: {
-    fontSize: 15,
-    color: '#194988',
-    marginTop: 2,
+  aboutRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: 16,
+    marginBottom: 4,
   },
-  image: {
-    width: 600,
-    height: 400
-  }
-});
+  subtitle: { fontSize: 24, color: '#194988', fontFamily: 'Nunito_600SemiBold' },
+  text: { fontSize: 16, color: '#194988', fontFamily: 'Nunito_600SemiBold' },
+  features: { marginTop: 16, gap: 6 },
+  featureRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  featureText: { flex: 1 },
+  infoRow: { flexDirection: 'row', alignItems: 'flex-start', marginTop: 12 },
+  infoIcon: { width: 36, alignItems: 'flex-start' },
+  infoText: { flex: 1 },
+  symbol: { fontSize: 24, color: PURPLE, fontFamily: 'Nunito_700Bold' },
+  link: { textDecorationLine: 'underline' },
+})
