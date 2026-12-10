@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
     fontSize: 20,
     color: "#194988",
     marginBottom: 6,
-    fontFamily: "LilitaOne_400Regular",
+    fontFamily: "Nunito_700Bold",
   },
   text: {
     fontSize: 14,

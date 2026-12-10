@@ -1,10 +1,11 @@
+import { useFonts, LilitaOne_400Regular } from '@expo-google-fonts/lilita-one';
+import { Nunito_600SemiBold, Nunito_700Bold } from '@expo-google-fonts/nunito';
 import { colors } from "@/styles/global";
 import { Tabs } from "expo-router";
 import { Ionicons } from "@react-native-vector-icons/ionicons";
 import AppHeader from "@/components/AppHeader";
 import { View } from "react-native";
-import { useFonts, LilitaOne_400Regular } from '@expo-google-fonts/lilita-one';
-import { Nunito_600SemiBold, Nunito_700Bold } from '@expo-google-fonts/nunito';
+
 
 export default function TabLayout() {
   const [fontsLoaded] = useFonts({ LilitaOne_400Regular, Nunito_600SemiBold, Nunito_700Bold });

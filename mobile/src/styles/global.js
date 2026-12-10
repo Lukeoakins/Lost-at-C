@@ -26,7 +26,7 @@ export const globalStyles = StyleSheet.create({
   },
   title: {
     fontSize: 28,
-    fontWeight: '700',
+    fontFamily: "Nunito_700Bold",
     color: colors.primary,
   },
   subtitle: {
@@ -51,7 +51,9 @@ header: {
   alignItems: 'center',
 },
 logo: {
-  fontSize: 32,
+  fontSize: 40,
+  lineHeight: 52,
+  textAlign: 'center',
   fontFamily: 'LilitaOne_400Regular',
   color: colors.logo,
   textShadowColor: colors.logoShadow,
@@ -71,6 +73,7 @@ logo: {
   },
   cardText: {
     fontSize: 15,
+     fontFamily: "Nunito_600SemiBold",
     color: colors.text,
   },
 });
